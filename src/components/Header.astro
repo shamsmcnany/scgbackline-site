@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
-import { SITE } from '../data/site';
+import { SITE, COLLECTIONS, type CollectionId } from '../data/site';
 
 const path = Astro.url.pathname;
 const links = [
@@ -12,6 +12,7 @@ const links = [
   { href: '/faq', label: 'FAQ', match: ['/faq'] },
 ];
 const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
+const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as CollectionId[]).map((id) => ({ href: `/collections/${id}`, label: COLLECTIONS[id].name }));
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -19,9 +20,21 @@ const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
       <Image src={logo} alt="SCG Rentals" height={40} width={Math.round((40 * logo.width) / logo.height)} loading="eager" />
     </a>
     <nav aria-label="Main" class="nav">
-      {links.map((l) => (
-        <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
-      ))}
+      {links.map((l, i) =>
+        i === 0 ? (
+          <div class="dd">
+            <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>
+              {l.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+            </a>
+            <div class="dd-menu">
+              {gear.map((g) => <a href={g.href} aria-current={path === g.href ? 'page' : undefined}>{g.label}</a>)}
+              <a href="/collections/all" class="dd-all">All gear →</a>
+            </div>
+          </div>
+        ) : (
+          <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
+        )
+      )}
     </nav>
     <a class="phone" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
     <a class="btn btn-primary" href="/collections/all#dates">Check dates</a>
@@ -35,6 +48,17 @@ const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
   .nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex-grow: 1; font-size: 15px; font-weight: 500; }
   .nav a { color: var(--text); text-decoration: none; padding: 10px 0; }
   .nav a:hover, .nav a[aria-current='page'] { color: var(--accent); }
+  .nav > .dd > a { display: inline-flex; align-items: center; gap: 4px; }
+  .dd { position: relative; }
+  .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+  .dd-menu { position: absolute; top: 100%; left: -16px; min-width: 220px; padding: 8px; margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 60; }
+  .dd-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps hover alive across the gap */
+  .dd:hover .dd-menu, .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: none; }
+  .dd:hover .chev, .dd:focus-within .chev { transform: rotate(180deg); }
+  .dd-menu a { padding: 10px 12px; border-radius: 8px; color: var(--text); white-space: nowrap; }
+  .dd-menu a:hover, .dd-menu a:focus-visible { background: var(--bg-raised); color: var(--accent); }
+  .dd-menu .dd-all { border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; margin-top: 4px; color: var(--accent); font-weight: 600; }
+  @media (hover: none) { .dd-menu, .chev { display: none; } }
   .phone { color: var(--text-2); text-decoration: none; font-size: 15px; }
   .phone:hover { color: var(--text); }
   @media (max-width: 760px) {
@@ -43,6 +67,7 @@ const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
     .nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 22px; scrollbar-width: none; border-top: 1px solid var(--line); margin-inline: -20px; padding-inline: 20px; }
     .nav::-webkit-scrollbar { display: none; }
     .nav a { white-space: nowrap; padding-block: 12px; }
+    .dd-menu, .chev { display: none; }
     .phone { margin-left: auto; font-size: 14px; }
     .bar .btn { padding: 10px 14px; font-size: 14px; }
   }
