@@ -77,6 +77,27 @@ p { margin: 0; }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; color: var(--text-2); }
 .prose li { margin-bottom: 6px; }
 
-/* Booqable widgets: keep them inside our look */
-.booqable-datepicker, .booqable-product-button { min-height: 44px; }
+/* Booqable widgets: Booqable renders plain HTML with bq-* classes; these rules fit it to the site.
+   !important is needed because Booqable's own styles are injected after ours. */
+.booqable-datepicker, .booqable-product-button { min-height: 44px; min-width: 0; }
+.booqable-product-button .bq-bundle-contents { display: none !important; } /* the page lists what's included */
+.booqable-product-button .bq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.booqable-product-button .bq-price-details { display: flex; gap: 6px; align-items: baseline; }
+.booqable-product-button .bq-duration { color: var(--text-3) !important; font-size: 13px !important; }
+.booqable-product-button .bq-price { color: var(--text) !important; font-family: var(--font-display) !important; font-weight: 600 !important; font-size: 19px !important; }
+.booqable-product-button bq-product-availability-calendar { color: var(--text-3); font-size: 13px; }
+.booqable-product-button .bq-control { display: flex !important; gap: 8px; width: 100%; align-items: stretch; }
+.booqable-product-button .bq-control > div:first-child { flex: 0 0 64px; min-width: 0; }
+.booqable-product-button .bq-control > span { flex: 1 1 auto; min-width: 0; }
+.booqable-product-button .bq-quantity { background: var(--bg) !important; color: var(--text) !important; border: 1px solid var(--border-strong) !important; border-radius: 8px !important; min-height: 44px !important; width: 100% !important; box-shadow: none !important; }
+.booqable-product-button .bq-button { width: 100%; background: var(--accent) !important; color: var(--on-accent) !important; border: 0 !important; border-radius: 8px !important; min-height: 44px !important; font-family: var(--font-body) !important; font-weight: 600 !important; box-shadow: none !important; }
+.booqable-product-button .bq-button:hover { background: var(--accent-hover) !important; }
+.booqable-product-button .bq-button span { color: var(--on-accent) !important; }
+.bq-date-picker-button { width: 100%; }
+.bq-date-picker-button-wrapper { width: 100% !important; min-height: 48px; background: var(--bg) !important; color: var(--text) !important; border: 1px solid var(--border-strong) !important; border-radius: 8px !important; font-family: var(--font-body) !important; font-size: 15px !important; box-shadow: none !important; cursor: pointer; }
+.bq-date-picker-button-wrapper:hover { border-color: var(--accent) !important; }
+.bq-date-picker-button-text { color: var(--text) !important; }
+#booqable-launcher-icon, #booqable-launcher-icon .bq-branded, #booqable-launcher .bq-branded { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important; }
+#booqable-launcher-icon i { color: var(--on-accent) !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#booqable-launcher .bq-branded::before { background: var(--accent) !important; color: var(--on-accent) !important; }

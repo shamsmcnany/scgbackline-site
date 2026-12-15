@@ -69,7 +69,7 @@ const heroImgId = HERO[event];
             <ul class="items">
               {part.items.map((p) => (
                 <li>
-                  <a href={`/products/${p.id}`} class="tile thumb" tabindex="-1" aria-hidden="true"><Image src={productImage(p.id)} alt="" width={128} height={128} /></a>
+                  <a href={`/products/${p.id}`} class="tile thumb" tabindex="-1" aria-hidden="true"><Image src={productImage(p.id)} alt="" width={128} /></a>
                   <a href={`/products/${p.id}`} class="iname">{p.data.name}</a>
                   <div class="booqable-product-button" data-id={p.id}></div>
                 </li>
@@ -113,13 +113,14 @@ const heroImgId = HERO[event];
   .hero-img { flex: 1 1 480px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 16px; }
   .parts-wrap { border-top: 1px solid var(--line); padding-block: 72px 24px; }
   .sub { margin: 8px 0 36px; max-width: 620px; }
-  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
   .part { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
   .pnum { font-family: var(--font-display); color: var(--accent); font-weight: 700; }
   .part h3 { font-size: 24px; font-weight: 600; }
   .ptext { font-size: 15px; }
   .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .items li { display: grid; grid-template-columns: 64px 1fr; grid-template-areas: 'img name' 'img btn'; column-gap: 12px; row-gap: 6px; align-items: center; border-top: 1px solid var(--border); padding-block: 14px; }
+  .part { min-width: 0; }
+  .items li { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: 'img name' 'img btn'; column-gap: 12px; row-gap: 6px; align-items: center; border-top: 1px solid var(--border); padding-block: 14px; }
   .thumb { grid-area: img; width: 64px; height: 64px; border-radius: 8px; }
   .iname { grid-area: name; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
   .iname:hover { color: var(--accent); }
