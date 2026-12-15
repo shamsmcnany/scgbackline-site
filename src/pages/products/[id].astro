@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SITE, COLLECTIONS } from '../../data/site';
+import { productImage, imageFit } from '../../lib/images';
+import { productLd, breadcrumbs, brandOf } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const { id, data } = product;
+const img = productImage(id);
+const collection = COLLECTIONS[data.collection];
+const related = (await Promise.all(data.related.map((r) => getEntry('products', r)))).filter((p) => p !== undefined);
+const bundleUpsell = ['cdj-3000', 'pioneer-djm-a9'].includes(id) ? await getEntry('products', 'pioneer-cdj-3000-djm-a9-bundle') : undefined;
+const description = data.summary || `${data.name}, available to rent from SCG Backline in Nashville.`;
+// Two old URLs sell the same JBL EON712; point search engines at the main one.
+const canonical = id === 'jbl-eon712' ? '/products/jbl-eon712-12-powered-speaker' : undefined;
+---
+<Base
+  title={data.title}
+  description={data.metaDescription}
+  canonical={canonical}
+  ogImage={img.src}
+  jsonLd={[
+    productLd({ id, name: data.name, description, image: img.src, brand: brandOf(data.name) }),
+    breadcrumbs([
+      { name: 'Collections', path: '/collections' },
+      { name: collection.name, path: `/collections/${data.collection}` },
+      { name: data.name, path: `/products/${id}` },
+    ]),
+  ]}
+>
+  <nav aria-label="Breadcrumbs" class="wrap crumbs">
+    <a href="/collections">Collections</a><span aria-hidden="true">/</span>
+    <a href={`/collections/${data.collection}`}>{collection.name}</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{data.name}</span>
+  </nav>
+
+  <section class="wrap main">
+    <div class="gallery">
+      <div class="tile photo">
+        <Image src={img} alt={data.name} widths={[480, 720, 960, 1200]} sizes="(max-width: 900px) 100vw, 600px" loading="eager" fetchpriority="high" class={imageFit(id)} />
+      </div>
+    </div>
+
+    <div class="info">
+      <p class="eyebrow">{collection.name}</p>
+      <h1 class="title">{data.name}</h1>
+      {data.summary && <p class="lead">{data.summary}</p>}
+
+      <div class="card book">
+        <p class="label">Rental dates</p>
+        <div class="booqable-datepicker"></div>
+        <div class="booqable-product-button" data-id={id}></div>
+        <p class="muted small">Prices and availability update for your dates. A refundable deposit is taken at checkout. Daily, weekend and weekly rates available.</p>
+      </div>
+
+      {bundleUpsell && (
+        <a class="upsell" href={`/products/${bundleUpsell.id}`}>
+          <span class="tile up-img"><Image src={productImage(bundleUpsell.id)} alt="" width={176} height={132} class="cover" /></span>
+          <span class="up-copy"><strong>Need a full booth?</strong><span class="soft">Rent two CDJ-3000s with a DJM-A9 as one bundle.</span></span>
+          <span class="up-go">See bundle →</span>
+        </a>
+      )}
+
+      <ul class="assure">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pickup in {SITE.pickup}, or delivery and setup for an added fee</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 11h5"/></svg>Bring a valid photo ID and sign the rental agreement</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Full refund if you cancel 48+ hours before pickup</li>
+      </ul>
+    </div>
+  </section>
+
+  {(data.body.length > 0 || data.features.length > 0 || data.includes.length > 0 || data.idealFor) && (
+    <section class="details">
+      <div class="wrap details-grid">
+        <div>
+          {data.body.map((p) => <p class="soft para">{p}</p>)}
+          {data.features.length > 0 && (
+            <>
+              <h2>{data.bundle ? 'Why rent this bundle' : 'Features'}</h2>
+              <ul class="features">{data.features.map((f) => <li>{f}</li>)}</ul>
+            </>
+          )}
+          {data.notes.map((n) => <p class="muted small para">{n}</p>)}
+        </div>
+        <div>
+          {data.includes.length > 0 && (
+            <>
+              <h2>What’s included</h2>
+              <ul class="included">{data.includes.map((i) => <li>{i}</li>)}</ul>
+            </>
+          )}
+          {data.idealFor && (
+            <div class="ideal">
+              <h2>Ideal for</h2>
+              <p class="soft">{data.idealFor}</p>
+            </div>
+          )}
+          {data.includes.length === 0 && <p class="muted small">Power and audio cables are included with every rental.</p>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="wrap section">
+      <h2 class="h2 rel-h">Rented together with</h2>
+      <div class="grid-cards">{related.map((p) => <ProductCard product={p} showLine={false} />)}</div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .crumbs { padding-top: 24px; font-size: 14px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 10px; }
+  .crumbs a { color: var(--text-3); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); }
+  .crumbs [aria-current] { color: var(--text); }
+  .main { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-block: 24px 56px; }
+  .gallery { flex: 1 1 480px; min-width: 0; }
+  .photo { aspect-ratio: 1 / 1; border-radius: 16px; }
+  .info { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .title { font-size: clamp(36px, 4.5vw, 48px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+  .book { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+  .small { font-size: 13px; }
+  .upsell { display: flex; gap: 16px; align-items: center; background: #1c1a14; border: 1px solid #4a3d1c; border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--text); }
+  .upsell:hover { border-color: var(--accent); color: var(--text); }
+  .up-img { width: 88px; height: 66px; flex-shrink: 0; border-radius: 8px; }
+  .up-copy { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; font-size: 15px; }
+  .up-go { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .assure { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--text-2); }
+  .assure li { display: flex; gap: 10px; }
+  .assure .icon { width: 20px; height: 20px; margin-top: 2px; }
+  .details { border-top: 1px solid var(--line); }
+  .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; padding-block: 56px; }
+  .details h2 { font-size: 28px; font-weight: 700; margin: 0 0 20px; }
+  .para { margin-bottom: 16px; }
+  .features { margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--text-2); }
+  .included { list-style: none; margin: 0 0 24px; padding: 0; color: var(--text-2); }
+  .included li { padding: 12px 0; border-top: 1px solid var(--border); }
+  .included li:last-child { border-bottom: 1px solid var(--border); }
+  .ideal { margin-top: 8px; }
+  .rel-h { font-size: 28px; margin-bottom: 24px; }
+</style>

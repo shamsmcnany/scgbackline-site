@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import logo from '../assets/brand/logo.png';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path for the canonical URL; defaults to this page's path. */
+  canonical?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, canonical, ogImage, jsonLd = [], noindex = false } = Astro.props;
+const path = canonical ?? Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonicalUrl = new URL(path, SITE.url).href.replace(/\/$/, path === '/' ? '/' : '');
+const og = ogImage ? new URL(ogImage, SITE.url).href : new URL(logo.src, SITE.url).href;
+const [gaId] = SITE.googleTagIds;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#0f0f11" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  <!-- Google tag (Analytics + Ads), carried over from the previous site -->
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+  <script is:inline define:vars={{ ids: SITE.googleTagIds }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    ids.forEach((id) => gtag('config', id));
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+  <!-- Booqable: date picker, product buttons, cart and checkout -->
+  <script is:inline src={SITE.booqableScript} defer></script>
+</body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 16px; top: -48px; background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: 8px; z-index: 100; font-weight: 600; }
+  .skip:focus { top: 12px; }
+</style>

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { SITE, COLLECTIONS, EVENTS } from '../data/site';
+
+const year = new Date().getFullYear();
+const collections = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as const).map((id) => ({ id, name: COLLECTIONS[id].name }));
+const events = Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <Image src={logo} alt="SCG Rentals" height={32} width={Math.round((32 * logo.width) / logo.height)} />
+      <p>SCG Backline, a SHAMS Creative Group company. DJ and pro audio rentals in Nashville, TN. Pickup in {SITE.pickup}; delivery and setup across {SITE.serviceArea}.</p>
+    </div>
+    <nav aria-label="Footer" class="links">
+      <div>
+        <p class="label">Gear</p>
+        {collections.map((c) => <a href={`/collections/${c.id}`}>{c.name}</a>)}
+        <a href="/collections/all">All products</a>
+      </div>
+      <div>
+        <p class="label">Events</p>
+        {events.map((e) => <a href={`/events/${e.id}`}>{e.name}</a>)}
+      </div>
+      <div>
+        <p class="label">SCG Backline</p>
+        <a href="/pages/about-scg-backline-rentals">About</a>
+        <a href="/faq">FAQ</a>
+        <a href="/privacy-policy">Privacy policy</a>
+      </div>
+      <div>
+        <p class="label">Contact</p>
+        <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.instagram} rel="noopener">Instagram</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap legal">© {year} {SITE.legalName}</div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 24px; color: var(--text-3); font-size: 14px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding-block: 48px 32px; }
+  .about { max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+  .about img { height: 32px; width: auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 40px; }
+  .links div { display: flex; flex-direction: column; gap: 8px; }
+  .links a { color: var(--text-2); text-decoration: none; }
+  .links a:hover { color: var(--text); }
+  .label { color: var(--text); font-weight: 600; margin-bottom: 4px; }
+  .legal { border-top: 1px solid var(--line); padding-block: 20px; }
+</style>

@@ -1,0 +1,26 @@
+---
+// Renders text blocks taken from the old site ([tag, text] pairs) as headings, paragraphs and lists.
+interface Props { blocks: [string, string][]; skipH1?: boolean }
+const { blocks, skipH1 = true } = Astro.props;
+
+type Group = { kind: 'h2' | 'h3' | 'p'; text: string } | { kind: 'ul'; items: string[] };
+const groups: Group[] = [];
+for (const [tag, text] of blocks) {
+  if (skipH1 && tag === 'h1') continue;
+  if (tag === 'li') {
+    const last = groups[groups.length - 1];
+    if (last && last.kind === 'ul') last.items.push(text);
+    else groups.push({ kind: 'ul', items: [text] });
+  } else {
+    groups.push({ kind: tag === 'h2' ? 'h2' : tag === 'h3' || tag === 'h4' ? 'h3' : 'p', text });
+  }
+}
+---
+<div class="prose">
+  {groups.map((g) =>
+    g.kind === 'ul' ? <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+    : g.kind === 'h2' ? <h2>{g.text}</h2>
+    : g.kind === 'h3' ? <h3>{g.text}</h3>
+    : <p>{g.text}</p>
+  )}
+</div>

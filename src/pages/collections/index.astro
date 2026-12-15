@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { COLLECTIONS, type CollectionId } from '../../data/site';
+import { productImage, imageFit } from '../../lib/images';
+
+const ids: CollectionId[] = ['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'];
+const all = await getCollection('products');
+const cover: Record<CollectionId, string> = {
+  'dj-equipment': 'pioneer-cdj-3000-djm-a9-bundle',
+  'pro-audio': 'evolve-50m-portable-speaker-system',
+  'lighting-and-effects': 'shehds-3w-ilda-laser',
+  accessories: 'liquid-stands-dj-table',
+};
+---
+<Base
+  title="Collections | SCG Backline Rentals"
+  description="Browse DJ equipment, pro audio, lighting and accessory rentals from SCG Backline in Nashville. Pickup in West Nashville or delivery across Middle Tennessee."
+>
+  <section class="wrap" style="padding-block: 40px 64px">
+    <h1 class="h1" style="margin-bottom: 12px">Collections</h1>
+    <p class="lead" style="margin-bottom: 32px">Every rental, grouped by what it does. <a href="/collections/all">See all {all.length} products</a>.</p>
+    <div class="cols">
+      {ids.map((id) => (
+        <a class="card col" href={`/collections/${id}`}>
+          <span class="tile cimg"><Image src={productImage(cover[id])} alt="" widths={[400, 600]} sizes="(max-width: 640px) 100vw, 300px" class={imageFit(cover[id])} /></span>
+          <span class="cbody">
+            <span class="cname">{COLLECTIONS[id].name}</span>
+            <span class="muted">{all.filter((p) => p.data.collection === id).length} rentals</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .col { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
+  .col:hover { border-color: var(--accent); color: var(--text); }
+  .cimg { aspect-ratio: 4 / 3; display: block; }
+  .cbody { padding: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .cname { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+</style>

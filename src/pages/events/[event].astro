@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, EVENTS, type EventId } from '../../data/site';
+import { productImage } from '../../lib/images';
+import { breadcrumbs, faqLd } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  return (Object.keys(EVENTS) as EventId[]).map((event) => ({ params: { event } }));
+}
+
+const { event } = Astro.params as { event: EventId };
+const e = EVENTS[event];
+const parts = await Promise.all(
+  e.parts.map(async (part) => ({
+    ...part,
+    items: (await Promise.all(part.products.map((id) => getEntry('products', id)))).filter((p) => p !== undefined),
+  })),
+);
+// Product photos stand in until real event photos are added.
+const HERO: Record<EventId, string> = {
+  wedding: 'phoenix-pro-2-channel-wireless-mic-package',
+  'dj-event': 'pioneer-cdj-3000-djm-a9-bundle',
+  party: 'pioneer-xdj-rx3',
+  'corporate-event': 'evolve-50m-portable-speaker-system',
+};
+const heroImgId = HERO[event];
+---
+<Base
+  title={e.title}
+  description={e.metaDescription}
+  jsonLd={[breadcrumbs([{ name: 'Shop by event', path: '/events/wedding' }, { name: e.name, path: `/events/${event}` }]), faqLd(e.faqs)]}
+>
+  <div class="wrap tabs-row">
+    <nav aria-label="Events" class="tabs">
+      {(Object.keys(EVENTS) as EventId[]).map((id) => (
+        <a href={`/events/${id}`} aria-current={id === event ? 'page' : undefined}>{EVENTS[id].name}</a>
+      ))}
+    </nav>
+  </div>
+
+  <section class="wrap hero">
+    <div class="copy">
+      <p class="eyebrow">Shop by event</p>
+      <h1 class="h1">{e.h1}</h1>
+      <p class="lead">{e.intro}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#gear">See the gear</a>
+        <a class="btn btn-ghost" href={`sms:${SITE.phoneHref}`}>{e.cta}</a>
+      </div>
+    </div>
+    <div class="tile hero-img">
+      <Image src={productImage(heroImgId)} alt="" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
+    </div>
+  </section>
+
+  <section class="parts-wrap" id="gear">
+    <div class="wrap">
+      <h2 class="h2">Gear for every part of the {event === 'wedding' ? 'day' : 'event'}</h2>
+      <p class="muted sub">Rent only what you need. Pick your dates on any item to see live prices.</p>
+      <div class="parts">
+        {parts.map((part, i) => (
+          <div class="card part">
+            <p class="pnum">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{part.name}</h3>
+            <p class="muted ptext">{part.text}</p>
+            <ul class="items">
+              {part.items.map((p) => (
+                <li>
+                  <a href={`/products/${p.id}`} class="tile thumb" tabindex="-1" aria-hidden="true"><Image src={productImage(p.id)} alt="" width={128} height={128} /></a>
+                  <a href={`/products/${p.id}`} class="iname">{p.data.name}</a>
+                  <div class="booqable-product-button" data-id={p.id}></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="card help">
+      <div class="help-copy">
+        <h2>Rather not touch a cable?</h2>
+        <p class="soft">We can deliver, set up and tear down at your venue for an added fee based on distance and setup. On-site technical help can be booked ahead for larger setups.</p>
+      </div>
+      <div class="help-actions">
+        <a class="btn btn-primary" href={`sms:${SITE.phoneHref}`}>Text {SITE.phone}</a>
+        <a class="btn btn-ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent(e.name + ' rental quote')}`}>Ask for a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section faq-row">
+    <h2 class="faq-h">{e.name} rental questions</h2>
+    <div class="faq-main"><Faq items={e.faqs} /></div>
+  </section>
+</Base>
+
+<style>
+  .tabs-row { padding-top: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs a { border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-size: 14px; padding: 9px 16px; border-radius: 999px; }
+  .tabs a:hover { border-color: var(--accent); color: var(--accent); }
+  .tabs a[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 40px 64px; }
+  .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .copy .h1 { font-size: clamp(38px, 5vw, 56px); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-img { flex: 1 1 480px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 16px; }
+  .parts-wrap { border-top: 1px solid var(--line); padding-block: 72px 24px; }
+  .sub { margin: 8px 0 36px; max-width: 620px; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .part { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .pnum { font-family: var(--font-display); color: var(--accent); font-weight: 700; }
+  .part h3 { font-size: 24px; font-weight: 600; }
+  .ptext { font-size: 15px; }
+  .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .items li { display: grid; grid-template-columns: 64px 1fr; grid-template-areas: 'img name' 'img btn'; column-gap: 12px; row-gap: 6px; align-items: center; border-top: 1px solid var(--border); padding-block: 14px; }
+  .thumb { grid-area: img; width: 64px; height: 64px; border-radius: 8px; }
+  .iname { grid-area: name; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .iname:hover { color: var(--accent); }
+  .items .booqable-product-button { grid-area: btn; }
+  .help { padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .help-copy { flex: 2 1 420px; display: flex; flex-direction: column; gap: 12px; }
+  .help-copy h2 { font-size: 32px; }
+  .help-actions { flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px; }
+  .faq-row { display: flex; flex-wrap: wrap; gap: 48px; padding-bottom: 72px; }
+  .faq-h { flex: 1 1 280px; font-size: 32px; }
+  .faq-main { flex: 2 1 520px; min-width: 0; }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Page not found | SCG Backline Rentals" description="This page doesn't exist." noindex>
+  <section class="wrap" style="padding-block: 96px; max-width: 720px">
+    <p class="eyebrow">404</p>
+    <h1 class="h1" style="margin: 12px 0 16px">This page has left the stage</h1>
+    <p class="lead" style="margin-bottom: 28px">The page you’re looking for doesn’t exist. Try the full gear list, or call or text {SITE.phone}.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a class="btn btn-primary" href="/collections/all">Browse all rentals</a>
+      <a class="btn btn-ghost" href="/">Home</a>
+    </div>
+  </section>
+</Base>

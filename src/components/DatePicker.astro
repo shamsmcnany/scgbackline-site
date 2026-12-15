@@ -1,0 +1,16 @@
+---
+// Booqable's date picker. Choosing dates updates price and availability on every Booqable element on the page.
+interface Props { note?: string }
+const { note = 'Pick your dates to see prices and availability.' } = Astro.props;
+---
+<div class="dates card" id="dates">
+  <p class="label">Rental dates</p>
+  <div class="booqable-datepicker"></div>
+  <p class="muted note">{note}</p>
+</div>
+
+<style>
+  .dates { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+  .note { font-size: 13px; }
+</style>

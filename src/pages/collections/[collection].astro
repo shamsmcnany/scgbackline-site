@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import DatePicker from '../../components/DatePicker.astro';
+import { COLLECTIONS, type CollectionId } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  return (Object.keys(COLLECTIONS) as (CollectionId | 'all')[]).map((collection) => ({ params: { collection } }));
+}
+
+const { collection } = Astro.params as { collection: CollectionId | 'all' };
+const meta = COLLECTIONS[collection];
+const products = await getCollection('products', (p) => collection === 'all' || p.data.collection === collection);
+const others = (Object.keys(COLLECTIONS) as (CollectionId | 'all')[]).filter((c) => c !== collection);
+---
+<Base
+  title={meta.title}
+  description={meta.metaDescription}
+  jsonLd={[breadcrumbs([{ name: 'Collections', path: '/collections' }, { name: meta.name, path: `/collections/${collection}` }])]}
+>
+  <section class="wrap head">
+    <div class="copy">
+      <nav aria-label="Breadcrumbs" class="crumbs"><a href="/collections">Collections</a><span aria-hidden="true">/</span><span aria-current="page">{meta.name}</span></nav>
+      <h1 class="h1">{meta.name}</h1>
+      <p class="lead">{meta.intro}</p>
+      <nav aria-label="Other collections" class="chips">
+        {others.map((c) => <a href={`/collections/${c}`}>{COLLECTIONS[c].name}</a>)}
+      </nav>
+    </div>
+    <div class="picker"><DatePicker /></div>
+  </section>
+
+  <section class="wrap list">
+    <p class="muted count">{products.length} rentals</p>
+    <div class="grid-cards">{products.map((p) => <ProductCard product={p} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; padding-block: 40px 32px; }
+  .copy { flex: 2 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .picker { flex: 1 1 320px; min-width: 0; }
+  .crumbs { font-size: 14px; color: var(--text-3); display: flex; gap: 10px; }
+  .crumbs a { color: var(--text-3); text-decoration: none; }
+  .crumbs [aria-current] { color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-size: 14px; padding: 9px 16px; border-radius: 999px; }
+  .chips a:hover { border-color: var(--accent); color: var(--accent); }
+  .list { padding-bottom: 64px; }
+  .count { margin-bottom: 16px; font-size: 14px; }
+</style>

@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import DatePicker from '../components/DatePicker.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, EVENTS, FAQ } from '../data/site';
+import { productImage } from '../lib/images';
+import { localBusiness, faqLd } from '../lib/schema';
+
+// The same 8 rentals the old home page featured.
+const FEATURED = [
+  'pioneer-cdj-3000-djm-a9-bundle', 'pioneer-xdj-az', 'pioneer-xdj-rx3', 'pioneer-cdj-3000-x4-djm-a9-bundle',
+  'phoenix-pro-2-channel-wireless-mic-package', 'jbl-eon710-pair', 'electro-voice-elx-200', 'evolve-50m-portable-speaker-system',
+];
+const featured = await Promise.all(FEATURED.map((id) => getEntry('products', id)));
+const homeFaq = FAQ.filter((f) => /need to rent|security deposit|delivery or setup|cancellation/i.test(f.q));
+
+const EVENT_ICONS: Record<string, string> = {
+  wedding: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4l2 3 2-3"/>',
+  'dj-event': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3"/>',
+  party: '<path d="M4 20l5-14 9 9z"/><path d="M14 4l1 2M19 7l-2 1M18 3l-1 2"/>',
+  'corporate-event': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/>',
+};
+const EVENT_LINES: Record<string, string> = {
+  wedding: 'Wireless mics for vows and toasts, PA for dinner, and a DJ setup for the dance floor.',
+  'dj-event': 'Rider-standard CDJ-3000s and DJM-A9 or V10 mixers, plus monitors, haze and lasers.',
+  party: 'An all-in-one DJ system and a speaker pair that fills a backyard or a house party.',
+  'corporate-event': 'Clear speech with wireless mics and PA, background music, and delivery and setup handled.',
+};
+const hero = productImage('pioneer-cdj-3000-djm-a9-bundle');
+
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.png', { eager: true });
+const CLIENT_NAMES: [string, string][] = [
+  ['rezz', 'REZZ'], ['levity', 'Levity'], ['whethan', 'Whethan'], ['crankdat', 'Crankdat'], ['mersiv', 'Mersiv'], ['ray-volpe', 'Ray Volpe'],
+  ['dennett', 'Dennett'], ['sibz', 'Sibz'], ['lumasi', 'Lumasi'], ['eazybaked', 'Eazybaked'], ['brandi-cyrus', 'Brandi Cyrus'], ['shams', 'SHAMS'],
+];
+const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../assets/clients/${file}.png`].default }));
+---
+<Base
+  title="SCG Backline Rentals"
+  description="Professional DJ equipment & stage gear rentals in Nashville. Rent Pioneer CDJ-3000s, DJM-A9 mixers, lasers & haze machines from SCG Backline."
+  canonical="/"
+  jsonLd={[localBusiness(), faqLd(FAQ)]}
+>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Locally owned in Nashville, TN</p>
+      <h1 class="h1">Easy DJ and Pro Audio Rentals</h1>
+      <p class="lead">Club-standard Pioneer DJ gear, PA and effects for weddings, parties, DJ events and corporate shows. Pick up in {SITE.pickup}, or we deliver and set up across {SITE.serviceArea}.</p>
+      <DatePicker />
+    </div>
+    <div class="tile hero-img">
+      <Image src={hero} alt="Two Pioneer CDJ-3000s and a DJM-A9 mixer" widths={[480, 720, 960, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" fetchpriority="high" class="cover" />
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Why rent from SCG Backline">
+    <div class="wrap facts-grid">
+      <div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><p class="ft">Pickup in West Nashville</p><p class="muted fs">Grab it and go, the cheapest way to rent</p></div></div>
+      <div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><p class="ft">Delivery and setup</p><p class="muted fs">Across Middle Tennessee, for an added fee</p></div></div>
+      <div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg><div><p class="ft">Support during your event</p><p class="muted fs">Call or text {SITE.phone}</p></div></div>
+      <div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><p class="ft">Cables included</p><p class="muted fs">Power, audio and Pro DJ Link with every rental</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="events">
+    <div class="section-head">
+      <div><p class="eyebrow">Shop by event</p><h2 class="h2">What are you putting on?</h2></div>
+      <p class="muted" style="max-width: 420px">Each event page lists the gear and bundles that fit, so you’re not guessing what to rent.</p>
+    </div>
+    <div class="events">
+      {Object.entries(EVENTS).map(([id, e]) => (
+        <a class="card event" href={`/events/${id}`}>
+          <svg class="icon ev-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={EVENT_ICONS[id]} />
+          <h3>{e.name}</h3>
+          <p class="muted">{EVENT_LINES[id]}</p>
+          <span class="go">{e.name} gear →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" id="gear">
+    <div class="section-head">
+      <div><p class="eyebrow">Most booked</p><h2 class="h2">Bundles and gear</h2></div>
+      <a class="text-link" href="/collections/all">Browse all rentals →</a>
+    </div>
+    <div class="grid-cards">
+      {featured.map((p) => p && <ProductCard product={p} />)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2" style="margin-bottom: 32px">How renting works</h2>
+    <ol class="steps">
+      <li><p class="num">01</p><h3>Pick your dates</h3><p class="muted">See live prices and what’s available. Rent daily, for the weekend or by the week.</p></li>
+      <li><p class="num">02</p><h3>Book online</h3><p class="muted">Check out with a card and a refundable deposit, then sign the rental agreement.</p></li>
+      <li><p class="num">03</p><h3>Pick up or we deliver</h3><p class="muted">Collect in West Nashville with a photo ID, or book delivery and setup.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="played">
+    <h2 id="played" class="played-h">Who’s played on our decks</h2>
+    <ul class="logos">
+      {CLIENTS.map((c) => (
+        <li><Image src={c.img} alt={c.name} width={180} height={72} /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <div class="faq-row">
+      <div class="faq-side">
+        <h2 class="h2">Before you rent</h2>
+        <p class="muted">The short version. Still have questions? Call or text {SITE.phone}.</p>
+        <a class="text-link" href="/faq">All FAQs →</a>
+      </div>
+      <div class="faq-main"><Faq items={homeFaq} /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 64px 56px; }
+  .hero-copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .hero-img { flex: 1 1 480px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 16px; }
+  .facts { border-block: 1px solid var(--line); background: var(--bg-raised); }
+  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding-block: 28px; }
+  .fact { display: flex; gap: 14px; align-items: flex-start; }
+  .fact .icon { margin-top: 2px; }
+  .ft { font-weight: 600; }
+  .fs { font-size: 14px; }
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .event { text-decoration: none; color: var(--text); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 220px; transition: border-color .15s; }
+  .event:hover { border-color: var(--accent); color: var(--text); }
+  .event h3 { font-size: 24px; font-weight: 600; }
+  .event .muted { font-size: 15px; flex-grow: 1; }
+  .ev-icon { width: 32px; height: 32px; stroke-width: 1.6; }
+  .go { color: var(--accent); font-weight: 600; font-size: 15px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .steps li { border-top: 2px solid var(--accent); padding-top: 20px; }
+  .steps h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .played-h { font-size: 28px; font-weight: 600; color: var(--text-2); margin-bottom: 24px; }
+  .logos { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .logos img { width: 100%; height: auto; max-height: 64px; object-fit: contain; opacity: .85; }
+  .faq-row { display: flex; flex-wrap: wrap; gap: 48px; }
+  .faq-side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .faq-main { flex: 2 1 520px; min-width: 0; }
+</style>
