@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+import { localBusiness, faqLd, breadcrumbs } from '../lib/schema';
+
+const logoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.png', { eager: true });
+const ARTISTS: [string, string][] = [
+  ['rezz', 'REZZ'], ['levity', 'Levity'], ['whethan', 'Whethan'], ['crankdat', 'Crankdat'], ['mersiv', 'Mersiv'], ['ray-volpe', 'Ray Volpe'],
+  ['dennett', 'Dennett'], ['sibz', 'Sibz'], ['lumasi', 'Lumasi'], ['eazybaked', 'Eazybaked'], ['brandi-cyrus', 'Brandi Cyrus'], ['shams', 'SHAMS'],
+];
+const artists = ARTISTS.map(([f, name]) => ({ name, img: logoFiles[`../assets/clients/${f}.png`].default }));
+
+const HANDLE = [
+  { t: 'Rider-matched booths', d: 'CDJ-3000s with a DJM-A9 or DJM-V10, or whatever the rider calls for, confirmed line by line before the show.', i: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3"/>' },
+  { t: 'Delivery and load-in', d: 'We bring it to the venue on your schedule and load in with your crew.', i: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>' },
+  { t: 'Setup, linking and testing', d: 'Players and mixer set, Pro DJ Link connected and the booth tested before doors.', i: '<path d="M4 12l5 5L20 6"/>' },
+  { t: 'Techs and audio engineers', d: 'Staff a DJ tech or an audio engineer for the night, so the booth has someone on it from soundcheck to last set.', i: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>' },
+  { t: 'Strike and load-out', d: 'We break down and pack out at the end of the night, so your crew can focus on the rest of the show.', i: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3"/>' },
+];
+
+const STEPS = [
+  { t: 'Send the rider', d: 'Share the rider, date, venue and what you need us to handle.' },
+  { t: 'Quote and invoice', d: 'We confirm every rider line, note any substitutions and send a quote.' },
+  { t: 'Advance', d: 'We line up load-in time, booth position, power and who’s on site.' },
+  { t: 'Show day', d: 'Delivery, setup, testing and staffing, as quoted.' },
+  { t: 'Strike', d: 'Break down and load out at the end of the night.' },
+];
+
+const FAQS = [
+  { q: 'Can you fulfill any DJ rider?', a: 'Yes. Our own inventory covers the club-standard Pioneer booth, and our cross-rental network covers the rest. We confirm every rider line, including any substitutions, before the show.' },
+  { q: 'Can you staff a tech or audio engineer?', a: 'Yes. We can staff a DJ tech or an audio engineer for your event. Tell us what you need when you request a quote.' },
+  { q: 'Do you provide a certificate of insurance?', a: 'Yes. We can provide a certificate of insurance for your company or venue. Ask for it with your quote.' },
+  { q: 'Do you offer payment terms?', a: 'Yes, for established production companies. Ask us about terms when you request a quote.' },
+  { q: 'Can you cover multiple stages or a run of shows?', a: 'Yes. Send each stage’s rider or your show dates and we’ll quote them together. Ask about multi-event and annual agreements if you book with us regularly.' },
+];
+---
+<Base
+  title="DJ Backline Rental for Event Production Companies in Nashville | SCG Backline"
+  description="Rider-matched DJ backline for production companies in Nashville: CDJ-3000 and DJM-A9 booths, delivery, setup, techs and audio engineers, COI and terms."
+  jsonLd={[
+    localBusiness(),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'DJ backline for event production companies',
+      serviceType: 'DJ backline rental and production support',
+      provider: { '@id': `${SITE.url}/#business` },
+      areaServed: 'Nashville and Middle Tennessee',
+      url: `${SITE.url}/production`,
+    },
+    breadcrumbs([{ name: 'For Production', path: '/production' }]),
+    faqLd(FAQS),
+  ]}
+>
+  <section class="wrap hero">
+    <div class="copy">
+      <p class="eyebrow">For production companies</p>
+      <h1 class="h1">DJ backline for production companies</h1>
+      <p class="lead">Send us the rider. We match the booth, deliver it, set it up, link and test it, staff it if you need, and strike it at the end of the night. The DJ side of your show becomes one less thing to manage.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#quote">Send us your rider</a>
+        <a class="btn btn-ghost" href={`tel:${SITE.phoneHref}`}>Call {SITE.phone}</a>
+      </div>
+      <ul class="proof">
+        <li>Certificate of insurance</li>
+        <li>Terms for established companies</li>
+        <li>Techs and audio engineers</li>
+      </ul>
+    </div>
+    <PhotoSlot class="hero-photo" ratio="4 / 3" label="Hero, booth at a real show" brief="A finished DJ booth on stage during a show: CDJs and mixer lit, crowd or stage lights behind. Landscape, at least 2000px wide." />
+  </section>
+
+  <section class="band">
+    <div class="wrap section-in">
+      <div class="section-head">
+        <div><p class="eyebrow">What we handle</p><h2 class="h2">The whole DJ portion, start to strike</h2></div>
+        <p class="muted" style="max-width: 420px">Take one piece or all of it, from gear only to a fully staffed booth.</p>
+      </div>
+      <div class="handle">
+        {HANDLE.map((h) => (
+          <div class="card hcard">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={h.i} />
+            <h3>{h.t}</h3>
+            <p class="muted">{h.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section rider">
+    <PhotoSlot ratio="4 / 3" label="Setup, tech at work" brief="A tech linking or testing the booth before doors: hands on cables, laptop or mixer, backstage or side-stage. Landscape." />
+    <div class="rider-copy">
+      <p class="eyebrow">Rider fulfillment</p>
+      <h2 class="h2">If it’s on the rider, we’ll get it</h2>
+      <p class="soft">Our own inventory covers the club-standard Pioneer booth: CDJ-3000s, the DJM-A9 and the DJM-V10. Our cross-rental network covers the rest.</p>
+      <p class="soft">Send the rider and we’ll confirm every line, including any substitutions, in writing before the show. No surprises at load-in.</p>
+      <a class="btn btn-primary" href="#quote">Send us your rider</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="played">Who’s played on our decks</h2>
+    <ul class="logos">
+      {artists.map((a) => <li><Image src={a.img} alt={a.name} width={180} height={72} /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2" style="margin-bottom: 32px">How it works</h2>
+    <ol class="steps">
+      {STEPS.map((s, i) => (
+        <li><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{s.t}</h3><p class="muted">{s.d}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <div class="strip">
+      <PhotoSlot ratio="4 / 3" label="Load-in" brief="Road cases on a dolly or being rolled into the venue." />
+      <PhotoSlot ratio="4 / 3" label="Booth during the set" brief="From behind or beside the DJ, mid-set, hands on the gear." />
+      <PhotoSlot ratio="4 / 3" label="The room" brief="Wide shot from the crowd or front of house: stage, lasers or haze, a full floor." />
+    </div>
+  </section>
+
+  <section class="wrap section paper">
+    <div class="card pcard"><h3>Certificate of insurance</h3><p class="muted">We can provide a COI for your company or venue. Ask for it with your quote.</p></div>
+    <div class="card pcard"><h3>Terms</h3><p class="muted">Payment terms are available for established production companies.</p></div>
+    <div class="card pcard"><h3>Multi-event and annual</h3><p class="muted">Running a series, a festival or a season? Ask about multi-event and annual agreements.</p></div>
+  </section>
+
+  <section class="wrap section quote-wrap" id="quote">
+    <div class="quote-side">
+      <p class="eyebrow">Request a quote</p>
+      <h2 class="h2">Tell us about the show</h2>
+      <p class="soft">We’ll reply with a quote and confirm the rider. Prefer to talk? Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+    <form class="card quote" id="quote-form" data-to={SITE.email}>
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name" /></label>
+        <label>Company<input name="company" required autocomplete="organization" /></label>
+      </div>
+      <div class="row">
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+      </div>
+      <div class="row">
+        <label>Event date(s)<input name="dates" required placeholder="e.g. Mar 14–15, 2027" /></label>
+        <label>Venue and city<input name="venue" required /></label>
+      </div>
+      <label>Number of stages<input name="stages" inputmode="numeric" placeholder="1" /></label>
+      <fieldset>
+        <legend>What should we handle?</legend>
+        <label class="check"><input type="checkbox" name="services" value="Gear only" />Gear only</label>
+        <label class="check"><input type="checkbox" name="services" value="Delivery, setup and strike" />Delivery, setup and strike</label>
+        <label class="check"><input type="checkbox" name="services" value="DJ tech on site" />DJ tech on site</label>
+        <label class="check"><input type="checkbox" name="services" value="Audio engineer" />Audio engineer</label>
+      </fieldset>
+      <label>Rider or details<textarea name="details" rows="5" placeholder="Paste the rider, or a link to it. You can also attach the PDF to the email this opens."></textarea></label>
+      <button class="btn btn-primary" type="submit">Send request</button>
+      <p class="muted small">This opens an email to {SITE.email} with your details filled in.</p>
+    </form>
+  </section>
+
+  <section class="wrap section faq-row">
+    <h2 class="faq-h">Production questions</h2>
+    <div class="faq-main"><Faq items={FAQS} /></div>
+  </section>
+
+  <CtaBand heading="Have a show coming up?" text="Send the rider and we’ll take the DJ side off your plate." />
+</Base>
+
+<script>
+  // Builds an email from the form. Swap for a form service later if you'd rather receive submissions directly.
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const get = (k: string) => String(d.get(k) ?? '').trim();
+    const services = d.getAll('services').map(String).join(', ') || 'Not specified';
+    const body = [
+      `Name: ${get('name')}`,
+      `Company: ${get('company')}`,
+      `Email: ${get('email')}`,
+      `Phone: ${get('phone')}`,
+      `Event date(s): ${get('dates')}`,
+      `Venue: ${get('venue')}`,
+      `Stages: ${get('stages') || '1'}`,
+      `Services: ${services}`,
+      '',
+      'Rider / details:',
+      get('details'),
+    ].join('\n');
+    const subject = `Production quote: ${get('company')} – ${get('dates')}`;
+    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 64px; }
+  .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .copy .h1 { font-size: clamp(38px, 5vw, 58px); }
+  :global(.hero-photo) { flex: 1 1 480px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: 14px; }
+  .proof li::before { content: '✓'; color: var(--accent); margin-right: 8px; font-weight: 700; }
+  .band { border-block: 1px solid var(--line); background: var(--bg-raised); }
+  .section-in { padding-block: 72px; }
+  .handle { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+  .hcard { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .hcard h3 { font-size: 20px; font-weight: 600; }
+  .hcard .muted { font-size: 15px; }
+  .rider { display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; }
+  .rider > :global(.slot) { flex: 1 1 440px; }
+  .rider-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .played { font-size: 28px; font-weight: 600; color: var(--text-2); margin-bottom: 24px; }
+  .logos { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .logos img { width: 100%; height: auto; max-height: 64px; object-fit: contain; opacity: .85; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; }
+  .steps li { border-top: 2px solid var(--accent); padding-top: 20px; }
+  .steps h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+  .paper { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+  .pcard { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .pcard h3 { font-size: 20px; font-weight: 600; }
+  .quote-wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .quote-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
+  .quote { flex: 2 1 520px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+  .quote label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
+  .quote input:not([type='checkbox']), .quote textarea { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); font: inherit; font-size: 16px; padding: 12px 14px; min-height: 44px; }
+  .quote input:focus, .quote textarea:focus { border-color: var(--accent); outline: none; }
+  fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+  legend { padding: 0 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
+  .quote .check { flex-direction: row; align-items: center; gap: 10px; color: var(--text); font-weight: 400; min-height: 32px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .quote button { align-self: flex-start; }
+  .small { font-size: 13px; }
+  .faq-row { display: flex; flex-wrap: wrap; gap: 48px; }
+  .faq-h { flex: 1 1 280px; font-size: 32px; }
+  .faq-main { flex: 2 1 520px; min-width: 0; }
+</style>

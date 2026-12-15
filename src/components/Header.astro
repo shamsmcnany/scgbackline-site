@@ -7,6 +7,7 @@ const path = Astro.url.pathname;
 const links = [
   { href: '/collections/all', label: 'All gear', match: ['/collections', '/products'] },
   { href: '/events/wedding', label: 'Shop by event', match: ['/events'] },
+  { href: '/production', label: 'For Production', match: ['/production'] },
   { href: '/pages/about-scg-backline-rentals', label: 'About', match: ['/pages/about'] },
   { href: '/faq', label: 'FAQ', match: ['/faq'] },
 ];
@@ -38,7 +39,11 @@ const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
   .phone:hover { color: var(--text); }
   @media (max-width: 760px) {
     .site-header { position: static; }
-    .nav { order: 3; flex-basis: 100%; gap: 4px 20px; }
-    .phone { margin-left: auto; }
+    .bar { column-gap: 12px; padding-bottom: 0; }
+    .nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 22px; scrollbar-width: none; border-top: 1px solid var(--line); margin-inline: -20px; padding-inline: 20px; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { white-space: nowrap; padding-block: 12px; }
+    .phone { margin-left: auto; font-size: 14px; }
+    .bar .btn { padding: 10px 14px; font-size: 14px; }
   }
 </style>

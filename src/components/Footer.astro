@@ -22,6 +22,7 @@ const events = Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
       <div>
         <p class="label">Events</p>
         {events.map((e) => <a href={`/events/${e.id}`}>{e.name}</a>)}
+        <a href="/production">For production companies</a>
       </div>
       <div>
         <p class="label">SCG Backline</p>

@@ -84,6 +84,17 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
     </div>
   </section>
 
+  <section class="wrap prod-wrap">
+    <a class="card prod" href="/production">
+      <div>
+        <p class="eyebrow">For production companies</p>
+        <h2 class="prod-h">Producing a show? We’ll run the DJ side.</h2>
+        <p class="muted">Rider-matched booths, delivery, setup, techs and audio engineers, and strike. COI and terms available.</p>
+      </div>
+      <span class="btn btn-primary">Send us your rider</span>
+    </a>
+  </section>
+
   <section class="wrap section" id="gear">
     <div class="section-head">
       <div><p class="eyebrow">Most booked</p><h2 class="h2">Bundles and gear</h2></div>
@@ -147,6 +158,11 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
   .steps li { border-top: 2px solid var(--accent); padding-top: 20px; }
   .steps h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
   .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .prod-wrap { padding-top: 40px; }
+  .prod { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; padding: clamp(24px, 4vw, 36px); text-decoration: none; color: var(--text); border-color: #4a3d1c; background: #1c1a14; }
+  .prod:hover { border-color: var(--accent); color: var(--text); }
+  .prod > div { flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px; }
+  .prod-h { font-size: clamp(24px, 3vw, 30px); font-weight: 700; }
   .played-h { font-size: 28px; font-weight: 600; color: var(--text-2); margin-bottom: 24px; }
   .logos { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .logos img { width: 100%; height: auto; max-height: 64px; object-fit: contain; opacity: .85; }
