@@ -44,7 +44,7 @@ const events = Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
   .site-footer { border-top: 1px solid var(--line); margin-top: 24px; color: var(--text-3); font-size: 14px; }
   .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding-block: 48px 32px; }
   .about { max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
-  .about img { height: 32px; width: auto; }
+  .about img { height: 32px; width: auto; align-self: flex-start; object-fit: contain; }
   .links { display: flex; flex-wrap: wrap; gap: 40px; }
   .links div { display: flex; flex-direction: column; gap: 8px; }
   .links a { color: var(--text-2); text-decoration: none; }
