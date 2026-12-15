@@ -92,7 +92,10 @@ p { margin: 0; }
 .booqable-product-button .bq-control > span { flex: 1 1 auto; min-width: 0; }
 .booqable-product-button .bq-quantity { background: var(--bg) !important; color: var(--text) !important; border: 1px solid var(--border-strong) !important; border-radius: 8px !important; min-height: 44px !important; width: 100% !important; box-shadow: none !important; }
 .booqable-product-button .bq-button { width: 100%; border: 0 !important; border-radius: 8px !important; min-height: 44px !important; font-family: var(--font-body) !important; font-weight: 600 !important; box-shadow: none !important; }
-.bq-date-picker-button { width: 100%; }
+.bq-date-picker-button { width: 100%; margin: 0 !important; }
+/* Picked dates and the arrow between them: full-strength text instead of Booqable's grey-blue */
+.bq-date-picker-button-wrapper, .bq-date-picker-button-wrapper * { color: var(--text) !important; }
+.bq-date-picker-button-wrapper svg { fill: currentColor !important; }
 .bq-date-picker-button-wrapper { width: 100% !important; min-height: 48px; background: var(--bg) !important; color: var(--text) !important; border: 1px solid var(--border-strong) !important; border-radius: 8px !important; font-family: var(--font-body) !important; font-size: 15px !important; box-shadow: none !important; cursor: pointer; }
 .bq-date-picker-button-wrapper:hover { border-color: var(--accent) !important; }
 .bq-date-picker-button-text { color: var(--text) !important; }
