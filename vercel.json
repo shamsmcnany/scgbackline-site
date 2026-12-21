@@ -12,6 +12,21 @@
       "source": "/blog/:path*",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/products/pioneer-xdj-xz",
+      "destination": "/products/pioneer-xdj-az",
+      "permanent": true
+    },
+    {
+      "source": "/products/jbl-eon712",
+      "destination": "/products/jbl-eon712-12-powered-speaker",
+      "permanent": true
+    },
+    {
+      "source": "/products/jbl-eon-718s",
+      "destination": "/products/electro-voice-elx-200",
+      "permanent": true
     }
   ],
   "headers": [

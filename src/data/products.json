@@ -41,7 +41,12 @@
     "metaDescription": "Rent the Pioneer CDJ-3000 x4 / DJM-A9 Bundle in Nashville: four CDJ-3000s and a DJM-A9 for B2B and festival sets. Pickup or delivery from SCG Backline.",
     "summary": "Four Pioneer CDJ-3000s with a DJM-A9 mixer: the full four-deck club setup for B2B sets, festivals and big stages.",
     "body": [],
-    "features": [],
+    "features": [
+      "Four decks for B2B sets, back-to-back headliners and long nights",
+      "Same club-standard Pioneer setup found on major artist riders",
+      "Linked over Pro DJ Link with a network switch, ready to play",
+      "Flight cases included for transport"
+    ],
     "includes": [
       "4 x Pioneer CDJ-3000 multi-players",
       "1 x Pioneer DJM-A9 four-channel mixer",
@@ -72,7 +77,11 @@
     "metaDescription": "Rent the Pioneer CDJ-3000 | DJM-V10 Bundle in Nashville: CDJ-3000s with the six-channel DJM-V10 mixer. Pickup or delivery from SCG Backline.",
     "summary": "Two Pioneer CDJ-3000s paired with the six-channel DJM-V10 mixer, for DJs who want extra channels, deeper EQ and built-in send/return effects.",
     "body": [],
-    "features": [],
+    "features": [
+      "Six-channel DJM-V10 for extra inputs, deeper EQ and per-channel compressors",
+      "Two CDJ-3000s linked over Pro DJ Link with a network switch",
+      "Suits riders that call for a V10 instead of an A9"
+    ],
     "includes": [
       "(2) Pioneer CDJ-3000 multi-players",
       "(1) Pioneer DJM-V10 6-channel mixer",
@@ -179,7 +188,11 @@
       "Built-in send/return effects",
       "Two independent headphone outputs"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer DJM-V10 Mixer",
+      "1x Pioneer Locking Power Cable",
+      "1x Odyssey Flight Case"
+    ],
     "idealFor": "Club installs, festivals and artists whose rider calls for a V10.",
     "notes": [],
     "related": [
@@ -205,7 +218,12 @@
       "Large touch screen",
       "Plays standalone from USB, or with Rekordbox and Serato DJ Pro"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer XDJ-AZ",
+      "1x Power Cable",
+      "1x Flight Case",
+      "RCA or XLR audio cables on request"
+    ],
     "idealFor": "Mobile DJs, parties and events where a full booth is too much to haul.",
     "notes": [],
     "related": [
@@ -216,39 +234,6 @@
     ],
     "bundle": false,
     "draft": true,
-    "needsReview": false
-  },
-  {
-    "id": "pioneer-xdj-xz",
-    "name": "Pioneer XDJ-XZ",
-    "collection": "dj-equipment",
-    "title": "Pioneer XDJ-XZ | SCG Backline Rentals",
-    "metaDescription": "Rent the Pioneer XDJ-XZ in Nashville: a four-channel all-in-one DJ system. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "The Pioneer XDJ-XZ is a professional all-in-one DJ system that delivers the full club experience in a single, portable unit. Designed for serious DJs and event professionals, it combines two full-size CDJ-style decks with a 4-channel DJM-style mixer — giving you the same layout and performance feel as Pioneer’s flagship gear.",
-    "body": [
-      "The XDJ-XZ works seamlessly in standalone mode with USB drives or as a controller for Rekordbox and Serato DJ Pro, making it one of the most versatile DJ systems available. Its 7-inch full-color display provides clear track information and waveforms, while dual USB ports and pro-grade connectivity make transitions and setup effortless."
-    ],
-    "features": [
-      "Full-size jog wheels with on-jog LCD displays for track info and artwork",
-      "Dual USB ports for smooth transitions and B2B sets",
-      "Works in standalone mode or with Rekordbox / Serato DJ Pro",
-      "7” full-color display for track browsing and waveform view (non-touch)",
-      "4-channel mixer for external inputs or additional decks",
-      "Professional Beat FX, Sound Color FX, and 3-band EQs",
-      "XLR/RCA master outputs, booth output, and mic inputs",
-      "Familiar CDJ/DJM-style workflow for club-ready performance"
-    ],
-    "includes": [],
-    "idealFor": "DJs and event professionals who want club-standard performance and flexibility without hauling multiple components — perfect for mobile events, venues, and live shows.",
-    "notes": [],
-    "related": [
-      "pioneer-cdj-3000-djm-a9-bundle",
-      "m-audio-bx8",
-      "shehds-3w-ilda-laser",
-      "rockville-rockhaze-700-hazer"
-    ],
-    "bundle": false,
-    "draft": false,
     "needsReview": false
   },
   {
@@ -264,7 +249,12 @@
       "Large touch screen",
       "Plays standalone from USB, or with Rekordbox and Serato DJ Pro"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer XDJ-RX3",
+      "1x Power Cable",
+      "1x Flight Case",
+      "RCA or XLR audio cables on request"
+    ],
     "idealFor": "Parties, weddings and mobile DJs.",
     "notes": [],
     "related": [
@@ -323,7 +313,12 @@
       "Direct-drive, high-torque motor",
       "Club-standard layout"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer PLX-1000 Turntable",
+      "1x Power Cable",
+      "1x Dust Cover",
+      "Cartridge and slipmats not included"
+    ],
     "idealFor": "Vinyl DJs, scratch DJs and hip-hop sets.",
     "notes": [],
     "related": [
@@ -349,7 +344,11 @@
       "Beat FX and Sound Color FX",
       "Built-in USB sound card for Rekordbox and other DJ software"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer DJM-750 Mixer",
+      "1x Power Cable",
+      "1x Flight Case"
+    ],
     "idealFor": "DJs who want a full-size four-channel Pioneer mixer without the cost of a DJM-A9 or V10.",
     "notes": [],
     "related": [
@@ -380,7 +379,10 @@
       "USB-powered and lightweight for mobile setups",
       "Solid build quality designed for touring and performance environments"
     ],
-    "includes": [],
+    "includes": [
+      "1x Akai APC40 MKII",
+      "1x USB Cable"
+    ],
     "idealFor": "DJs, producers, and visual performers using Ableton Live for clip-based sets, hybrid performances, or synchronized lighting/video control setups. Also works very well for Resolume or Laser clip triggering.",
     "notes": [],
     "related": [
@@ -406,7 +408,12 @@
       "Built-in subwoofer for full-range sound",
       "Built-in mixer with inputs for mics and music"
     ],
-    "includes": [],
+    "includes": [
+      "1x Electro-Voice Evolve 50M Subwoofer Base",
+      "1x Column Array",
+      "1x Power Cable",
+      "Transport covers"
+    ],
     "idealFor": "Ceremonies, receptions, corporate events and acoustic sets.",
     "notes": [],
     "related": [
@@ -427,7 +434,11 @@
     "metaDescription": "Rent the JBL EON710 Pair in Nashville: a pair of 10-inch powered speakers. Pickup in West Nashville or delivery across Middle Tennessee.",
     "summary": "Two JBL EON710 10-inch powered speakers: a simple stereo PA for small to mid-size rooms.",
     "body": [],
-    "features": [],
+    "features": [
+      "Two 10-inch two-way powered speakers",
+      "Built-in DSP and Bluetooth",
+      "Pole-mount ready; add stands or a sub"
+    ],
     "includes": [
       "2 x JBL EON710 10-inch powered speakers",
       "Built-in DSP and Bluetooth",
@@ -458,7 +469,10 @@
       "Built-in DSP and Bluetooth",
       "Pole-mount ready"
     ],
-    "includes": [],
+    "includes": [
+      "1x JBL EON710 Powered Speaker",
+      "1x Power Cable"
+    ],
     "idealFor": "Speeches, background music, small parties and DJ booth monitors.",
     "notes": [],
     "related": [
@@ -484,32 +498,10 @@
       "Built-in DSP and Bluetooth",
       "Pole-mount ready"
     ],
-    "includes": [],
-    "idealFor": "Parties, DJ sets and larger rooms.",
-    "notes": [],
-    "related": [
-      "electro-voice-elx-200",
-      "pa-speaker-stand",
-      "phoenix-pro-2-channel-wireless-mic-package",
-      "xlr-cable"
+    "includes": [
+      "1x JBL EON712 Powered Speaker",
+      "1x Power Cable"
     ],
-    "bundle": false,
-    "draft": true,
-    "needsReview": false
-  },
-  {
-    "id": "jbl-eon712",
-    "name": "JBL EON712",
-    "collection": "pro-audio",
-    "title": "JBL EON712 | SCG Backline Rentals",
-    "metaDescription": "Rent the JBL EON712 in Nashville: a 12-inch powered PA speaker. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "A 12-inch two-way powered speaker from JBL's EON700 series, with built-in DSP and Bluetooth.",
-    "body": [],
-    "features": [
-      "12-inch two-way powered speaker",
-      "Built-in DSP and Bluetooth"
-    ],
-    "includes": [],
     "idealFor": "Parties, DJ sets and larger rooms.",
     "notes": [],
     "related": [
@@ -534,7 +526,10 @@
       "8-inch two-way powered speaker",
       "Works as a main speaker or a stage monitor"
     ],
-    "includes": [],
+    "includes": [
+      "1x QSC K8 Powered Speaker",
+      "1x Power Cable"
+    ],
     "idealFor": "Small rooms, speeches and DJ booth monitoring.",
     "notes": [],
     "related": [
@@ -559,35 +554,13 @@
       "18-inch powered subwoofer",
       "Pairs with JBL EON, QSC K or EV tops on a pole"
     ],
-    "includes": [],
+    "includes": [
+      "1x Electro-Voice ELX200-18SP Powered Subwoofer",
+      "1x Power Cable"
+    ],
     "idealFor": "Dance floors, DJ sets and any PA that needs more bass.",
     "notes": [],
     "related": [
-      "pa-speaker-stand",
-      "phoenix-pro-2-channel-wireless-mic-package",
-      "xlr-cable"
-    ],
-    "bundle": false,
-    "draft": true,
-    "needsReview": false
-  },
-  {
-    "id": "jbl-eon-718s",
-    "name": "JBL EON 718S",
-    "collection": "pro-audio",
-    "title": "JBL EON 718S | SCG Backline Rentals",
-    "metaDescription": "Rent the JBL EON 718S in Nashville: an 18-inch powered subwoofer. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "An 18-inch powered subwoofer from JBL's EON700 series, built to pair with EON710 and EON712 tops.",
-    "body": [],
-    "features": [
-      "18-inch powered subwoofer",
-      "Matches the JBL EON710 and EON712 speakers"
-    ],
-    "includes": [],
-    "idealFor": "DJ sets, parties and dance floors that need low end.",
-    "notes": [],
-    "related": [
-      "electro-voice-elx-200",
       "pa-speaker-stand",
       "phoenix-pro-2-channel-wireless-mic-package",
       "xlr-cable"
@@ -602,12 +575,15 @@
     "collection": "pro-audio",
     "title": "M-Audio BX8 | SCG Backline Rentals",
     "metaDescription": "Rent the M-Audio BX8 in Nashville: an 8-inch powered studio and booth monitor. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "An 8-inch powered studio monitor from M-Audio, often used as a DJ booth monitor.",
+    "summary": "A pair of 8-inch powered studio monitors from M-Audio, often used as DJ booth monitors.",
     "body": [],
     "features": [
-      "8-inch powered studio monitor"
+      "Pair of 8-inch powered studio monitors"
     ],
-    "includes": [],
+    "includes": [
+      "2x M-Audio BX8 Monitors (pair)",
+      "2x Power Cables"
+    ],
     "idealFor": "DJ booth monitoring, rehearsals and production sessions.",
     "notes": [],
     "related": [
@@ -634,7 +610,10 @@
       "Built-in effects",
       "USB audio interface for recording or playback"
     ],
-    "includes": [],
+    "includes": [
+      "1x Behringer FLOW 8 Mixer",
+      "1x Power Supply"
+    ],
     "idealFor": "Small live sets, panels and corporate events, and DJs adding mics or a second source.",
     "notes": [],
     "related": [
@@ -659,7 +638,11 @@
       "Two-channel wireless receiver",
       "Handheld wireless microphones"
     ],
-    "includes": [],
+    "includes": [
+      "1x Two-Channel Wireless Receiver",
+      "2x Handheld Wireless Microphones",
+      "1x Power Supply"
+    ],
     "idealFor": "Toasts, vows, speeches, panels and MCs.",
     "notes": [],
     "related": [
@@ -683,7 +666,10 @@
       "Dynamic cardioid vocal microphone",
       "Rugged build that handles rough use"
     ],
-    "includes": [],
+    "includes": [
+      "1x Shure SM58 Microphone",
+      "1x Mic Clip"
+    ],
     "idealFor": "Speeches, MCs, toasts and live vocals.",
     "notes": [],
     "related": [
@@ -709,7 +695,9 @@
       "Ground lift to cut hum and buzz",
       "Passive: no power needed"
     ],
-    "includes": [],
+    "includes": [
+      "1x Radial LX-2 Line Splitter"
+    ],
     "idealFor": "Splitting a DJ feed to the PA and a stream or recording.",
     "notes": [],
     "related": [
@@ -737,7 +725,11 @@
       "Built-in patterns, animations, and sound-activated shows",
       "Compact and durable metal housing with adjustable mounting bracket"
     ],
-    "includes": [],
+    "includes": [
+      "1x SHEHDS 3W RGB Laser",
+      "1x Power Cable",
+      "Safety key and interlock"
+    ],
     "idealFor": "DJs, venues, production companies, or event hosts looking to add dynamic beam and aerial effects to their lighting setup.",
     "notes": [
       "Includes outboard Helios Laser DAC for use with your laser control software of choice"
@@ -766,7 +758,11 @@
       "Includes remote control for easy operation",
       "Ideal companion for laser and lighting rigs"
     ],
-    "includes": [],
+    "includes": [
+      "1x Rockville ROCKHAZE 700 Hazer",
+      "1x Power Cable",
+      "Haze fluid included"
+    ],
     "idealFor": "DJs, photographers, production crews, or event organizers who want to enhance lighting visibility and create an immersive visual experience.",
     "notes": [],
     "related": [
@@ -787,7 +783,9 @@
     "summary": "A sturdy 6-foot folding table with room for a DJ controller, a laptop, or a pair of players and a mixer.",
     "body": [],
     "features": [],
-    "includes": [],
+    "includes": [
+      "1x 6-foot folding table"
+    ],
     "idealFor": "Mobile DJs, pop-up booths and events where the venue doesn't supply a table.",
     "notes": [],
     "related": [
@@ -809,7 +807,9 @@
     "summary": "A portable DJ table from Liquid Stands that sets up quickly and gives your booth a clean, professional look.",
     "body": [],
     "features": [],
-    "includes": [],
+    "includes": [
+      "1x Liquid Stands DJ table"
+    ],
     "idealFor": "Mobile DJs and events without a built-in booth.",
     "notes": [],
     "related": [
@@ -830,8 +830,14 @@
     "metaDescription": "Rent the PA Speaker Stand in Nashville: a tripod stand for PA speakers. Pickup in West Nashville or delivery across Middle Tennessee.",
     "summary": "A tripod stand that lifts a PA speaker above the crowd so sound carries to the back of the room.",
     "body": [],
-    "features": [],
-    "includes": [],
+    "features": [
+      "Fits standard 35mm pole-mount speakers",
+      "Adjustable height",
+      "Folds for transport"
+    ],
+    "includes": [
+      "1x Tripod speaker stand"
+    ],
     "idealFor": "Any event using pole-mount speakers.",
     "notes": [],
     "related": [
@@ -851,9 +857,11 @@
     "metaDescription": "Rent the XLR Cable in Nashville: XLR cables in various lengths. Pickup in West Nashville or delivery across Middle Tennessee.",
     "summary": "Standard XLR cables of various lengths, for mics, mixers and powered speakers.",
     "body": [],
-    "features": [],
+    "features": [
+      "Choose your length when you add it to your booking"
+    ],
     "includes": [],
-    "idealFor": "",
+    "idealFor": "Connecting mics, mixers and powered speakers.",
     "notes": [],
     "related": [
       "1-4-trs-cable",
@@ -872,9 +880,11 @@
     "metaDescription": "Rent the 1/4\" TRS Cable in Nashville: 1/4-inch TRS cables in various lengths. Pickup in West Nashville or delivery across Middle Tennessee.",
     "summary": "Balanced 1/4\" TRS cables in a range of lengths, for connecting mixers, controllers, keyboards and powered speakers.",
     "body": [],
-    "features": [],
+    "features": [
+      "Choose your length when you add it to your booking"
+    ],
     "includes": [],
-    "idealFor": "",
+    "idealFor": "Connecting mixers, controllers and keyboards to powered speakers.",
     "notes": [],
     "related": [
       "xlr-cable",

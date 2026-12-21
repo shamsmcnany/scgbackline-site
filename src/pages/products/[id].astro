@@ -20,7 +20,7 @@ const related = (await Promise.all(data.related.map((r) => getEntry('products', 
 const bundleUpsell = ['cdj-3000', 'pioneer-djm-a9'].includes(id) ? await getEntry('products', 'pioneer-cdj-3000-djm-a9-bundle') : undefined;
 const description = data.summary || `${data.name}, available to rent from SCG Backline in Nashville.`;
 // Two old URLs sell the same JBL EON712; point search engines at the main one.
-const canonical = id === 'jbl-eon712' ? '/products/jbl-eon712-12-powered-speaker' : undefined;
+const canonical = undefined;
 ---
 <Base
   title={data.title}

@@ -120,7 +120,7 @@ export const EVENTS: Record<EventId, EventPage> = {
     cta: 'Text us about your party',
     parts: [
       { name: 'DJ setup', text: 'All-in-one systems and controllers that are simple to set up and play.', products: ['pioneer-xdj-rx3', 'pioneer-ddj-flx4', '6-standard-dj-tabe'] },
-      { name: 'Sound', text: 'A speaker pair for the room, plus a sub when you want the floor to move.', products: ['jbl-eon710-pair', 'jbl-eon-718s', 'evolve-50m-portable-speaker-system'] },
+      { name: 'Sound', text: 'A speaker pair for the room, plus a sub when you want the floor to move.', products: ['jbl-eon710-pair', 'electro-voice-elx-200', 'evolve-50m-portable-speaker-system'] },
       { name: 'Lights', text: 'A laser and a hazer to make the room feel like a club.', products: ['shehds-3w-ilda-laser', 'rockville-rockhaze-700-hazer'] },
     ],
     faqs: [deliveryFaq, cancelFaq, cablesFaq],
