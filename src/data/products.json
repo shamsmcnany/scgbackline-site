@@ -331,15 +331,19 @@
   },
   {
     "id": "pioneer-dj-750",
-    "name": "Pioneer DJ-750",
+    "name": "Pioneer DJM-750",
     "collection": "dj-equipment",
-    "title": "Pioneer DJ-750 | SCG Backline Rentals",
-    "metaDescription": "Rent the Pioneer DJ-750 in Nashville: Pioneer DJ gear. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "",
+    "title": "Pioneer DJM-750 | SCG Backline Rentals",
+    "metaDescription": "Rent the Pioneer DJM-750 in Nashville: a four-channel Pioneer DJ mixer. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "Pioneer’s four-channel DJ mixer, with Beat FX and Sound Color FX and a built-in sound card for running DJ software.",
     "body": [],
-    "features": [],
+    "features": [
+      "4 channels",
+      "Beat FX and Sound Color FX",
+      "Built-in USB sound card for Rekordbox and other DJ software"
+    ],
     "includes": [],
-    "idealFor": "",
+    "idealFor": "DJs who want a full-size four-channel Pioneer mixer without the cost of a DJM-A9 or V10.",
     "notes": [],
     "related": [
       "pioneer-cdj-3000-djm-a9-bundle",
@@ -349,7 +353,7 @@
     ],
     "bundle": false,
     "draft": true,
-    "needsReview": true
+    "needsReview": false
   },
   {
     "id": "akai-apc-40",
