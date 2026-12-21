@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
-import { SITE, COLLECTIONS, EVENTS } from '../data/site';
+import { SITE, COLLECTIONS, EVENTS, SHOW_EVENTS } from '../data/site';
 
 const year = new Date().getFullYear();
 const collections = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as const).map((id) => ({ id, name: COLLECTIONS[id].name }));
-const events = Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
+const events = !SHOW_EVENTS ? [] : Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
 ---
 <footer class="site-footer">
   <div class="wrap cols">
@@ -20,7 +20,7 @@ const events = Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
         <a href="/collections/all">All products</a>
       </div>
       <div>
-        <p class="label">Events</p>
+        <p class="label">{SHOW_EVENTS ? 'Events' : 'Production'}</p>
         {events.map((e) => <a href={`/events/${e.id}`}>{e.name}</a>)}
         <a href="/production">For production companies</a>
       </div>

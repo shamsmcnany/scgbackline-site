@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
+import boothHero from '../assets/production/booth-mixer-hand.jpg';
+import boothCdj from '../assets/production/booth-cdj-stage.jpg';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../data/site';
 import { localBusiness, faqLd, breadcrumbs } from '../lib/schema';
@@ -72,7 +73,7 @@ const FAQS = [
         <li>Techs and audio engineers</li>
       </ul>
     </div>
-    <PhotoSlot class="hero-photo" ratio="4 / 3" label="Hero, booth at a real show" brief="A finished DJ booth on stage during a show: CDJs and mixer lit, crowd or stage lights behind. Landscape, at least 2000px wide." />
+    <div class="hero-photo"><Image src={boothHero} alt="A DJ’s hand on the mixer of a lit Pioneer booth during a show" widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" fetchpriority="high" /></div>
   </section>
 
   <section class="band">
@@ -94,12 +95,12 @@ const FAQS = [
   </section>
 
   <section class="wrap section rider">
-    <PhotoSlot ratio="4 / 3" label="Setup, tech at work" brief="A tech linking or testing the booth before doors: hands on cables, laptop or mixer, backstage or side-stage. Landscape." />
+    <div class="rider-photo"><Image src={boothCdj} alt="A Pioneer CDJ-3000 and mixer lit up on stage before a show" widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 100vw, 560px" /></div>
     <div class="rider-copy">
       <p class="eyebrow">Rider fulfillment</p>
       <h2 class="h2">If it’s on the rider, we’ll get it</h2>
-      <p class="soft">Our own inventory covers the club-standard Pioneer booth: CDJ-3000s, the DJM-A9 and the DJM-V10. Our cross-rental network covers the rest.</p>
-      <p class="soft">Send the rider and we’ll confirm every line, including any substitutions, in writing before the show. No surprises at load-in.</p>
+      <p class="soft">Our inventory of proudly maintained and tested CDJ-3000s, DJM-A9s and DJM-V10s covers any club-standard DJ booth requirement.</p>
+      <p class="soft">Send the rider and we’ll handle the rest.</p>
       <a class="btn btn-primary" href="#quote">Send us your rider</a>
     </div>
   </section>
@@ -118,14 +119,6 @@ const FAQS = [
         <li><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{s.t}</h3><p class="muted">{s.d}</p></li>
       ))}
     </ol>
-  </section>
-
-  <section class="wrap section">
-    <div class="strip">
-      <PhotoSlot ratio="4 / 3" label="Load-in" brief="Road cases on a dolly or being rolled into the venue." />
-      <PhotoSlot ratio="4 / 3" label="Booth during the set" brief="From behind or beside the DJ, mid-set, hands on the gear." />
-      <PhotoSlot ratio="4 / 3" label="The room" brief="Wide shot from the crowd or front of house: stage, lasers or haze, a full floor." />
-    </div>
   </section>
 
   <section class="wrap section paper">
@@ -205,7 +198,8 @@ const FAQS = [
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 64px; }
   .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   .copy .h1 { font-size: clamp(38px, 5vw, 58px); }
-  :global(.hero-photo) { flex: 1 1 480px; }
+  .hero-photo { flex: 1 1 400px; max-width: 520px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
+  .hero-photo :global(img), .rider-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: 14px; }
   .proof li::before { content: '✓'; color: var(--accent); margin-right: 8px; font-weight: 700; }
@@ -216,7 +210,7 @@ const FAQS = [
   .hcard h3 { font-size: 20px; font-weight: 600; }
   .hcard .muted { font-size: 15px; }
   .rider { display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; }
-  .rider > :global(.slot) { flex: 1 1 440px; }
+  .rider-photo { flex: 1 1 440px; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; }
   .rider-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
   .played { font-size: 28px; font-weight: 600; color: var(--text-2); margin-bottom: 24px; }
   .logos { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -225,7 +219,6 @@ const FAQS = [
   .steps li { border-top: 2px solid var(--accent); padding-top: 20px; }
   .steps h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
   .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
-  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
   .paper { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
   .pcard { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
   .pcard h3 { font-size: 20px; font-weight: 600; }

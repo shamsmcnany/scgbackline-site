@@ -78,6 +78,9 @@ const cablesFaq = {
   a: 'Yes. Every rental comes with power and audio cables, plus Ethernet (Pro DJ Link) for Pioneer gear. Adapters, stands and cases can be added on request.',
 };
 
+// Shop-by-event pages are hidden until they are reworked. Set to true to bring them back.
+export const SHOW_EVENTS = false;
+
 export const EVENTS: Record<EventId, EventPage> = {
   wedding: {
     name: 'Wedding',

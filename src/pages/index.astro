@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard.astro';
 import DatePicker from '../components/DatePicker.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE, EVENTS, FAQ } from '../data/site';
+import { SITE, EVENTS, SHOW_EVENTS, FAQ } from '../data/site';
 import { productImage } from '../lib/images';
 import { localBusiness, faqLd } from '../lib/schema';
 
@@ -67,6 +67,7 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
     </div>
   </section>
 
+  {SHOW_EVENTS && (
   <section class="wrap section" id="events">
     <div class="section-head">
       <div><p class="eyebrow">Shop by event</p><h2 class="h2">What are you putting on?</h2></div>
@@ -83,6 +84,7 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
       ))}
     </div>
   </section>
+  )}
 
   <section class="wrap prod-wrap">
     <a class="card prod" href="/production">
