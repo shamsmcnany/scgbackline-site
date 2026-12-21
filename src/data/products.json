@@ -8,7 +8,7 @@
     "summary": "The ultimate Pioneer professional DJ setup — exactly what you’ll find at top clubs, festivals, and on major artist riders. Includes two CDJ-3000 multi-players and one DJM-A9 4-channel mixer, fully linked and performance-ready. Perfect for professional gigs, private events, or content studios that demand reliability and pro-grade sound.",
     "body": [],
     "features": [
-      "The exact setup used at major festivals and clubs worldwide",
+      "The same setup used at major festivals and clubs worldwide",
       "Ready-to-play Rekordbox ecosystem",
       "Ideal for live shows, DJ content filming, or studio rehearsals"
     ],
@@ -20,9 +20,9 @@
       "(2) RCA analog audio cables",
       "(2) Digital audio cables",
       "XLR cables available on request",
-      "Optional flight cases available for transport"
+      "Flight cases included for transport"
     ],
-    "idealFor": "",
+    "idealFor": "Professional DJs, event production, club installs, or live performances requiring reliable top-tier gear.",
     "notes": [],
     "related": [
       "m-audio-bx8",
@@ -48,7 +48,9 @@
       "Power and Ethernet (Pro DJ Link) cables",
       "4 x RCA analog audio cables",
       "4 x Digital audio cables",
-      "1 x TP-Link Ethernet switch (Pro DJ Link)"
+      "1 x TP-Link Ethernet switch (Pro DJ Link)",
+      "Flight cases included for transport",
+      "XLR cables available on request"
     ],
     "idealFor": "Festivals, headline sets, B2B nights and productions running four decks.",
     "notes": [],
@@ -146,6 +148,8 @@
     "includes": [
       "1x Pioneer DJM-A9 Mixer",
       "1x Pioneer Locking Power Cable",
+      "1x TP-Link Ethernet Switch",
+      "1x Ethernet cable",
       "1x Surge Protector Power Strip",
       "1x Odyssey Flight Case"
     ],
@@ -291,7 +295,10 @@
       "USB-C power and audio connection for modern setups",
       "Lightweight, durable, and ideal for mobile DJs or practice rigs"
     ],
-    "includes": [],
+    "includes": [
+      "1x Pioneer DDJ-FLX4 DJ controller",
+      "1x USB-C to USB-C cable"
+    ],
     "idealFor": "DJs seeking a compact controller for travel, rehearsals, small gigs, or streaming setups that still delivers professional control and performance feel.",
     "notes": [],
     "related": [
