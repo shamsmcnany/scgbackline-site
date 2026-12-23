@@ -53,7 +53,7 @@ export async function POST(request) {
     .map(([k, label]) => `<tr><td style="color:#666;vertical-align:top;white-space:nowrap">${esc(label)}</td><td style="white-space:pre-wrap">${esc(v[k])}</td></tr>`)
     .join('')}</table>`;
   const what = v.form === 'production' ? `Production quote: ${v.company || v.name}` : `Quote request: ${v.eventType || 'Event'}`;
-  const subject = `${what}${v.pickup ? ` – ${v.pickup.split(' ')[0]}` : ''}`;
+  const subject = `${what}${v.pickup ? ` – ${v.pickup.split(' at ')[0]}` : ''}`;
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
