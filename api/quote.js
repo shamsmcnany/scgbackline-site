@@ -42,7 +42,7 @@ export async function POST(request) {
 
   if (!v.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return json(400, { ok: false, error: 'missing_fields' });
 
-  const key = process.env.RESEND_API_KEY;
+  const key = (process.env.RESEND_API_KEY || '').trim().replace(/^['"]|['"]$/g, '');
   if (!key) return json(503, { ok: false, error: 'not_configured' });
   const to = process.env.QUOTE_TO || 'team@withshams.com';
   const from = process.env.QUOTE_FROM || 'SCG Backline Quotes <quotes@scgbackline.com>';
