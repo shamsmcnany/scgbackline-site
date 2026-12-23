@@ -10,6 +10,7 @@ const links = [
   { href: '/production', label: 'For Production', match: ['/production'] },
   { href: '/pages/about-scg-backline-rentals', label: 'About', match: ['/pages/about'] },
   { href: '/faq', label: 'FAQ', match: ['/faq'] },
+  { href: '/quote', label: 'Get a quote', match: ['/quote'] },
 ];
 const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
 const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as CollectionId[]).map((id) => ({ href: `/collections/${id}`, label: COLLECTIONS[id].name }));
@@ -32,7 +33,7 @@ const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories
             </div>
           </div>
         ) : (
-          <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
+          <a href={l.href} class={l.href === '/quote' ? 'nav-quote' : undefined} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
         )
       )}
     </nav>
@@ -72,4 +73,5 @@ const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories
     .phone { margin-left: auto; font-size: 14px; }
     .bar .btn { padding: 10px 14px; font-size: 14px; }
   }
+  @media (max-width: 520px) { .nav-quote { display: none; } }
 </style>

@@ -58,6 +58,7 @@ const canonical = undefined;
         <p class="label">Rental dates</p>
         <div class="booqable-datepicker"></div>
         <div class="booqable-product-button" data-id={id}></div>
+        <a class="quote-link" href={`/quote?gear=${encodeURIComponent(data.name)}`}>Need delivery, setup or a bigger package? Request a quote →</a>
         <p class="muted small">Prices and availability update for your dates. A refundable deposit is taken at checkout. Daily, weekend and weekly rates available.</p>
       </div>
 
@@ -118,6 +119,7 @@ const canonical = undefined;
 </Base>
 
 <style>
+  .quote-link { font-size: 14px; font-weight: 500; }
   .crumbs { padding-top: 24px; font-size: 14px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 10px; }
   .crumbs a { color: var(--text-3); text-decoration: none; }
   .crumbs a:hover { color: var(--text); }

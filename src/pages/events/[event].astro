@@ -90,7 +90,7 @@ const heroImgId = HERO[event];
       </div>
       <div class="help-actions">
         <a class="btn btn-primary" href={`sms:${SITE.phoneHref}`}>Text {SITE.phone}</a>
-        <a class="btn btn-ghost" href={`mailto:${SITE.email}?subject=${encodeURIComponent(e.name + ' rental quote')}`}>Ask for a quote</a>
+        <a class="btn btn-ghost" href={`/quote?event=${encodeURIComponent(e.name)}`}>Ask for a quote</a>
       </div>
     </div>
   </section>

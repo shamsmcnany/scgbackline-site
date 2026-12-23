@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import boothHero from '../assets/production/booth-mixer-hand.jpg';
 import boothCdj from '../assets/production/booth-cdj-stage.jpg';
+import QuoteForm from '../components/QuoteForm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../data/site';
 import { localBusiness, faqLd, breadcrumbs } from '../lib/schema';
@@ -133,31 +134,7 @@ const FAQS = [
       <h2 class="h2">Tell us about the show</h2>
       <p class="soft">We’ll reply with a quote and confirm the rider. Prefer to talk? Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>
-    <form class="card quote" id="quote-form" data-to={SITE.email}>
-      <div class="row">
-        <label>Name<input name="name" required autocomplete="name" /></label>
-        <label>Company<input name="company" required autocomplete="organization" /></label>
-      </div>
-      <div class="row">
-        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
-      </div>
-      <div class="row">
-        <label>Event date(s)<input name="dates" required placeholder="e.g. Mar 14–15, 2027" /></label>
-        <label>Venue and city<input name="venue" required /></label>
-      </div>
-      <label>Number of stages<input name="stages" inputmode="numeric" placeholder="1" /></label>
-      <fieldset>
-        <legend>What should we handle?</legend>
-        <label class="check"><input type="checkbox" name="services" value="Gear only" />Gear only</label>
-        <label class="check"><input type="checkbox" name="services" value="Delivery, setup and strike" />Delivery, setup and strike</label>
-        <label class="check"><input type="checkbox" name="services" value="DJ tech on site" />DJ tech on site</label>
-        <label class="check"><input type="checkbox" name="services" value="Audio engineer" />Audio engineer</label>
-      </fieldset>
-      <label>Rider or details<textarea name="details" rows="5" placeholder="Paste the rider, or a link to it. You can also attach the PDF to the email this opens."></textarea></label>
-      <button class="btn btn-primary" type="submit">Send request</button>
-      <p class="muted small">This opens an email to {SITE.email} with your details filled in.</p>
-    </form>
+    <QuoteForm variant="production" source="/production" />
   </section>
 
   <section class="wrap section faq-row">
@@ -168,32 +145,6 @@ const FAQS = [
   <CtaBand heading="Have a show coming up?" text="Send the rider and we’ll take the DJ side off your plate." />
 </Base>
 
-<script>
-  // Builds an email from the form. Swap for a form service later if you'd rather receive submissions directly.
-  const form = document.getElementById('quote-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const get = (k: string) => String(d.get(k) ?? '').trim();
-    const services = d.getAll('services').map(String).join(', ') || 'Not specified';
-    const body = [
-      `Name: ${get('name')}`,
-      `Company: ${get('company')}`,
-      `Email: ${get('email')}`,
-      `Phone: ${get('phone')}`,
-      `Event date(s): ${get('dates')}`,
-      `Venue: ${get('venue')}`,
-      `Stages: ${get('stages') || '1'}`,
-      `Services: ${services}`,
-      '',
-      'Rider / details:',
-      get('details'),
-    ].join('\n');
-    const subject = `Production quote: ${get('company')} – ${get('dates')}`;
-    (window as any).gtag?.('event', 'generate_lead', { method: 'quote_form', link_location: '/production', value: 200, currency: 'USD' });
-    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-</script>
 
 <style>
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 64px; }
@@ -225,16 +176,7 @@ const FAQS = [
   .pcard h3 { font-size: 20px; font-weight: 600; }
   .quote-wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
   .quote-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
-  .quote { flex: 2 1 520px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
-  .quote label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
-  .quote input:not([type='checkbox']), .quote textarea { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); font: inherit; font-size: 16px; padding: 12px 14px; min-height: 44px; }
-  .quote input:focus, .quote textarea:focus { border-color: var(--accent); outline: none; }
-  fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
   legend { padding: 0 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
-  .quote .check { flex-direction: row; align-items: center; gap: 10px; color: var(--text); font-weight: 400; min-height: 32px; }
-  .check input { width: 18px; height: 18px; accent-color: var(--accent); }
-  .quote button { align-self: flex-start; }
   .small { font-size: 13px; }
   .faq-row { display: flex; flex-wrap: wrap; gap: 48px; }
   .faq-h { flex: 1 1 280px; font-size: 32px; }

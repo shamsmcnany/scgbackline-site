@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE } from '../data/site';
+---
+<Base
+  title="Request a Quote | SCG Backline Rentals Nashville"
+  description="Request a quote for DJ, PA and audio rentals in Nashville. Tell us the event, location and dates and we'll reply with gear and pricing, usually the same day."
+>
+  <section class="wrap page">
+    <div class="side">
+      <p class="eyebrow">Request a quote</p>
+      <h1 class="h1">Tell us about your event</h1>
+      <p class="lead">Share the event, where the gear is going and your pickup and drop-off times. We'll reply with the right setup and a price, usually the same day.</p>
+      <ul class="facts">
+        <li>Pickup in {SITE.pickup}, or delivery and setup across {SITE.serviceArea}</li>
+        <li>Not sure what you need? Leave the gear blank and we'll suggest a setup</li>
+        <li>Prefer to talk? Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
+      </ul>
+    </div>
+    <div class="main"><QuoteForm source="/quote" /></div>
+  </section>
+</Base>
+
+<style>
+  .page { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 48px 64px; align-items: flex-start; }
+  .side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+  .side .h1 { font-size: clamp(36px, 4.5vw, 48px); }
+  .facts { display: flex; flex-direction: column; gap: 10px; padding-left: 18px; color: var(--text-2); }
+  .main { flex: 2 1 560px; min-width: 0; }
+</style>
