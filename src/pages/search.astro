@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base
+  title="Search gear | SCG Backline Rentals"
+  description="Search SCG Backline's DJ, sound and lighting rentals in Nashville: CDJ-3000s, DJM mixers, speakers, mics and more."
+  noindex
+>
+  <section class="wrap page">
+    <p class="eyebrow">Search</p>
+    <h1 class="h1" data-heading>Search gear</h1>
+    <form class="big" action="/search" method="get" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input type="search" name="q" placeholder="CDJ-3000, speakers, wireless mic…" aria-label="Search gear" autocomplete="off" data-q />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <p class="muted count" data-count aria-live="polite"></p>
+    <div class="results" data-results></div>
+    <div class="empty card" data-empty hidden>
+      <h2>Don’t see what you need?</h2>
+      <p>We can usually source it. Call <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or <a href={`mailto:${SITE.email}`} data-mail>email us</a> with the gear and your dates.</p>
+      <a class="btn" href="/collections/all">Browse all gear</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { build, search, highlight, loadIndex, track, type Item } from '../scripts/search-engine';
+
+  const params = new URLSearchParams(location.search);
+  const q = (params.get('q') ?? '').trim();
+  const input = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const out = document.querySelector<HTMLElement>('[data-results]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  input.value = q;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const label = { p: '', c: 'Category', f: 'Answer' } as const;
+
+  function card(it: Item) {
+    const img = it.img
+      ? `<span class="r-img"><img src="${it.img}" alt="" width="72" height="72" style="object-fit:${it.fit}"></span>`
+      : `<span class="r-img r-icon" aria-hidden="true">${it.t === 'c' ? '▦' : '?'}</span>`;
+    const kind = it.bundle ? 'Bundle' : label[it.t];
+    return `<a class="r card" href="${it.url}">${img}<span class="r-txt">
+      ${kind ? `<span class="r-kind">${kind}</span>` : ''}
+      <span class="r-name">${highlight(it.name, q)}</span>
+      <span class="r-sub">${esc(it.sub)}</span></span></a>`;
+  }
+
+  (async () => {
+    if (!q) { count.textContent = 'Type what you’re looking for.'; input.focus(); return; }
+    document.title = `“${q}” – Search | SCG Backline Rentals`;
+    document.querySelector('[data-heading]')!.textContent = `Results for “${q}”`;
+    const docs = build(await loadIndex());
+    const hits = search(docs, q).map((h) => h.item);
+    track(q, hits.length);
+    count.textContent = hits.length ? `${hits.length} result${hits.length === 1 ? '' : 's'}` : '';
+    out.innerHTML = hits.map(card).join('');
+    if (!hits.length) {
+      empty.hidden = false;
+      empty.querySelector<HTMLAnchorElement>('[data-mail]')!.href += `?subject=${encodeURIComponent('Gear request: ' + q)}`;
+    }
+  })();
+</script>
+
+<style>
+  .page { padding-block: 48px 72px; display: flex; flex-direction: column; gap: 16px; }
+  .h1 { font-size: clamp(32px, 4vw, 44px); }
+  .big { display: flex; align-items: center; gap: 10px; max-width: 720px; padding: 6px 6px 6px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .big:focus-within { border-color: var(--accent); }
+  .big svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--text-3); stroke-width: 2; stroke-linecap: round; }
+  .big input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 17px; }
+  .count { min-height: 1.4em; margin: 0; }
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 14px; }
+  :global(.r) { display: flex; align-items: center; gap: 16px; padding: 14px; color: var(--text); text-decoration: none; transition: border-color .15s; }
+  :global(.r:hover) { border-color: var(--accent); }
+  :global(.r-img) { flex-shrink: 0; width: 72px; height: 72px; border-radius: 10px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  :global(.r-img img) { width: 100%; height: 100%; }
+  :global(.r-icon) { background: var(--bg-raised); color: var(--text-3); font-size: 26px; }
+  :global(.r-txt) { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  :global(.r-kind) { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+  :global(.r-name) { font-weight: 600; font-size: 16px; line-height: 1.3; }
+  :global(.r-name mark) { background: none; color: var(--accent); }
+  :global(.r-sub) { font-size: 14px; color: var(--text-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { padding: 24px; max-width: 720px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .empty h2 { margin: 0; font-size: 20px; }
+  .empty p { margin: 0; color: var(--text-2); }
+</style>

@@ -46,6 +46,7 @@ const [gaId] = SITE.googleTagIds;
   <script is:inline define:vars={{ ids: SITE.googleTagIds }}>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
     gtag('js', new Date());
     ids.forEach((id) => gtag('config', id));
   </script>

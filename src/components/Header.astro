@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { SITE, COLLECTIONS, type CollectionId } from '../data/site';
+import Search from './Search.astro';
 
 const path = Astro.url.pathname;
 const links = [
@@ -35,6 +36,7 @@ const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories
         )
       )}
     </nav>
+    <Search />
     <a class="phone" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
     <a class="btn btn-primary" href="/collections/all#dates">Check dates</a>
   </div>

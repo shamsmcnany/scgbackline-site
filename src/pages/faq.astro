@@ -16,7 +16,7 @@ import { faqLd } from '../lib/schema';
       <h1 class="h1">Frequently asked questions</h1>
       <p class="lead">Everything to know before you rent. Still have questions? Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>
-    <div class="main"><Faq items={FAQ} openFirst={false} /></div>
+    <div class="main"><Faq items={FAQ} openFirst={false} anchors /></div>
   </section>
   <CtaBand />
 </Base>

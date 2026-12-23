@@ -1,12 +1,24 @@
 ---
-interface Props { items: { q: string; a: string }[]; openFirst?: boolean }
-const { items, openFirst = true } = Astro.props;
+interface Props { items: { q: string; a: string }[]; openFirst?: boolean; anchors?: boolean }
+const { items, openFirst = true, anchors = false } = Astro.props;
 ---
 <div class="faq">
   {items.map((f, i) => (
-    <details open={openFirst && i === 0}>
+    <details open={openFirst && i === 0} id={anchors ? `faq-${i + 1}` : undefined}>
       <summary>{f.q}</summary>
       <p>{f.a}</p>
     </details>
   ))}
 </div>
+
+{anchors && (
+  <script is:inline>
+    // Open the answer a search result linked to (e.g. /faq#faq-4).
+    function openFromHash() {
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'center' }); }
+    }
+    openFromHash();
+    addEventListener('hashchange', openFromHash);
+  </script>
+)}

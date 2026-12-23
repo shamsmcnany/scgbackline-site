@@ -18,6 +18,7 @@ const products = defineCollection({
     notes: z.array(z.string()),
     related: z.array(z.string()),
     bundle: z.boolean(),
+    /** true when the copy was drafted by Claude rather than taken from the old site; does not hide the product */
     draft: z.boolean(),
     needsReview: z.boolean(),
   }),
