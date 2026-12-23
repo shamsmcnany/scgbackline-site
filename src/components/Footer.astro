@@ -10,7 +10,7 @@ const events = !SHOW_EVENTS ? [] : Object.entries(EVENTS).map(([id, e]) => ({ id
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="about">
-      <Image src={logo} alt="SCG Rentals" height={32} width={Math.round((32 * logo.width) / logo.height)} />
+      <Image src={logo} alt="SCG Rentals" height={26} width={Math.round((26 * logo.width) / logo.height)} densities={[1, 2, 3]} />
       <p>SCG Backline, a SHAMS Creative Group company. DJ and pro audio rentals in Nashville, TN. Pickup in {SITE.pickup}; delivery and setup across {SITE.serviceArea}.</p>
     </div>
     <nav aria-label="Footer" class="links">
@@ -45,7 +45,7 @@ const events = !SHOW_EVENTS ? [] : Object.entries(EVENTS).map(([id, e]) => ({ id
   .site-footer { border-top: 1px solid var(--line); margin-top: 24px; color: var(--text-3); font-size: 14px; }
   .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding-block: 48px 32px; }
   .about { max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
-  .about img { height: 32px; width: auto; align-self: flex-start; object-fit: contain; }
+  .about img { height: 26px; width: auto; align-self: flex-start; object-fit: contain; }
   .links { display: flex; flex-wrap: wrap; gap: 40px; }
   .links div { display: flex; flex-direction: column; gap: 8px; }
   .links a { color: var(--text-2); text-decoration: none; }
