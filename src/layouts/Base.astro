@@ -49,6 +49,17 @@ const [gaId] = SITE.googleTagIds;
     window.gtag = gtag;
     gtag('js', new Date());
     ids.forEach((id) => gtag('config', id));
+
+    // Leads: count taps on call, text and email links, wherever they are on the page.
+    document.addEventListener('click', (e) => {
+      const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const method = href.startsWith('tel:') ? 'phone' : href.startsWith('sms:') ? 'text' : href.startsWith('mailto:') ? 'email' : '';
+      if (!method) return;
+      const where = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : location.pathname;
+      gtag('event', 'generate_lead', { method, link_location: where });
+    });
   </script>
 </head>
 <body>

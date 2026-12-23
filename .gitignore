@@ -3,3 +3,7 @@ dist/
 .astro/
 .vercel/
 .DS_Store
+
+# Written by scripts/booqable-sync.mjs at build time
+src/data/booqable.json
+public/sync-report.json

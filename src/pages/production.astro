@@ -190,6 +190,7 @@ const FAQS = [
       get('details'),
     ].join('\n');
     const subject = `Production quote: ${get('company')} – ${get('dates')}`;
+    (window as any).gtag?.('event', 'generate_lead', { method: 'quote_form', link_location: '/production' });
     window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 </script>
