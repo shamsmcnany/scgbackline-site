@@ -18,7 +18,7 @@ const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="brand" aria-label="SCG Backline home">
-      <Image src={logo} alt="SCG Rentals" height={40} width={Math.round((40 * logo.width) / logo.height)} loading="eager" />
+      <Image src={logo} alt="SCG Rentals" height={32} width={Math.round((32 * logo.width) / logo.height)} densities={[1, 2, 3]} loading="eager" />
     </a>
     <nav aria-label="Main" class="nav">
       {links.map((l, i) =>
@@ -46,7 +46,7 @@ const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories
 <style>
   .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 50; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 14px; }
-  .brand img { height: 40px; width: auto; }
+  .brand img { height: 32px; width: auto; }
   .nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex-grow: 1; font-size: 15px; font-weight: 500; }
   .nav a { color: var(--text); text-decoration: none; padding: 10px 0; }
   .nav a:hover, .nav a[aria-current='page'] { color: var(--accent); }
