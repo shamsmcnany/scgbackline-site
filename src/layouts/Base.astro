@@ -58,7 +58,7 @@ const [gaId] = SITE.googleTagIds;
       const method = href.startsWith('tel:') ? 'phone' : href.startsWith('sms:') ? 'text' : href.startsWith('mailto:') ? 'email' : '';
       if (!method) return;
       const where = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : location.pathname;
-      gtag('event', 'generate_lead', { method, link_location: where });
+      gtag('event', 'generate_lead', { method, link_location: where, value: 200, currency: 'USD' });
     });
   </script>
 </head>
