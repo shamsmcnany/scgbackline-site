@@ -70,6 +70,40 @@
     "needsReview": false
   },
   {
+    "id": "pioneer-cdj-3000-x4-djm-v10-bundle",
+    "name": "Pioneer CDJ-3000 x4 | DJM-V10 Bundle",
+    "collection": "dj-equipment",
+    "title": "Pioneer CDJ-3000 x4 | DJM-V10 Bundle | SCG Backline Rentals",
+    "metaDescription": "Rent four Pioneer CDJ-3000s with a six-channel DJM-V10 in Nashville for B2B and festival sets. Pickup or delivery from SCG Backline.",
+    "summary": "Four Pioneer CDJ-3000s with the six-channel DJM-V10: the four-deck setup for riders that call for a V10.",
+    "body": [],
+    "features": [
+      "Four decks for B2B sets, back-to-back headliners and long nights",
+      "Six-channel DJM-V10 with deeper EQ, per-channel compressors and send/return effects",
+      "Linked over Pro DJ Link with a network switch, ready to play"
+    ],
+    "includes": [
+      "4 x Pioneer CDJ-3000 multi-players",
+      "1 x Pioneer DJM-V10 6-channel mixer",
+      "Power and Ethernet (Pro DJ Link) cables",
+      "4 x RCA analog audio cables",
+      "4 x Digital audio cables",
+      "1 x Ethernet switch (Pro DJ Link)",
+      "XLR cables available on request"
+    ],
+    "idealFor": "Festivals, headline sets, B2B nights and riders that call for a V10.",
+    "notes": [],
+    "related": [
+      "pioneer-cdj-3000-djm-v10-bundle",
+      "pioneer-cdj-3000-x4-djm-a9-bundle",
+      "alphatheta-rmx-ignite",
+      "netgear-m4250-10g2xf-poe-network-switch"
+    ],
+    "bundle": true,
+    "draft": true,
+    "needsReview": false
+  },
+  {
     "id": "pioneer-cdj-3000-djm-v10-bundle",
     "name": "Pioneer CDJ-3000 | DJM-V10 Bundle",
     "collection": "dj-equipment",
@@ -396,6 +430,129 @@
     "needsReview": false
   },
   {
+    "id": "alphatheta-rmx-ignite",
+    "name": "AlphaTheta RMX-IGNITE",
+    "collection": "dj-equipment",
+    "title": "AlphaTheta RMX-IGNITE | SCG Backline Rentals",
+    "metaDescription": "Rent the AlphaTheta RMX-IGNITE in Nashville: the new remix station and sampler that replaces the RMX-1000. Pickup in West Nashville or delivery.",
+    "summary": "AlphaTheta's next-generation remix station: lever and isolate effects on each band, a performance sampler and studio-grade sound.",
+    "body": [],
+    "features": [
+      "3-band FX: three Lever FX (echo, reverb, juggle, reverse, solo, stretch) and three Isolate FX knobs on the low, mid and high bands",
+      "Four-pad sampler with overdub and Sample Roll, plus a Release Echo button for clean exits",
+      "Digital send and return with the DJM-A9 and DJM-V10 over a single USB cable",
+      "Locks to CDJ-3000 tempo over Pro DJ Link; 1/4-inch in and out for any mixer",
+      "96 kHz / 64-bit processing with 32-bit converters"
+    ],
+    "includes": [
+      "AlphaTheta RMX-IGNITE",
+      "AC adapter and power cord"
+    ],
+    "idealFor": "Club and festival DJs who perform with effects, and any booth built around a DJM-A9 or V10.",
+    "notes": [],
+    "related": [
+      "pioneer-cdj-3000-djm-a9-bundle",
+      "pioneer-rmx1000",
+      "pioneer-djs-1000",
+      "netgear-m4250-10g2xf-poe-network-switch"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "pioneer-rmx1000",
+    "name": "Pioneer RMX-1000",
+    "collection": "dj-equipment",
+    "title": "Pioneer RMX-1000 | SCG Backline Rentals",
+    "metaDescription": "Rent the Pioneer RMX-1000 remix station in Nashville: Scene FX, Isolate FX and a drum sampler. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "Pioneer DJ's remix station: build-ups, breakdowns, isolated effects and a drum sampler in one unit.",
+    "body": [],
+    "features": [
+      "Scene FX for build-ups and breakdowns",
+      "Isolate FX on the low, mid and high bands",
+      "X-Pad drum sampler and Release FX",
+      "Connects through the mixer's send and return, or between mixer and speakers"
+    ],
+    "includes": [
+      "Pioneer RMX-1000",
+      "Power adapter",
+      "RCA cables"
+    ],
+    "idealFor": "DJs who perform with effects, club nights and festival booths.",
+    "notes": [],
+    "related": [
+      "alphatheta-rmx-ignite",
+      "pioneer-cdj-3000-djm-a9-bundle",
+      "pioneer-djm-a9",
+      "pioneer-djs-1000"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "pioneer-djs-1000",
+    "name": "Pioneer DJS-1000",
+    "collection": "dj-equipment",
+    "title": "Pioneer DJS-1000 | SCG Backline Rentals",
+    "metaDescription": "Rent the Pioneer DJS-1000 sampler in Nashville: 16 pads, step sequencer and CDJ-3000 sync. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "A standalone DJ sampler with 16 pads, a 16-step sequencer and a touchscreen, built to sit in the booth like a player.",
+    "body": [],
+    "features": [
+      "16 performance pads and a 16-step sequencer",
+      "7-inch touchscreen and live sampling",
+      "Locks to CDJ tempo over Pro DJ Link",
+      "Same height and footprint as the players beside it"
+    ],
+    "includes": [
+      "Pioneer DJS-1000",
+      "Power cable",
+      "LAN cable"
+    ],
+    "idealFor": "Live remix sets, hybrid DJ/producer shows and festival booths.",
+    "notes": [],
+    "related": [
+      "alphatheta-rmx-ignite",
+      "pioneer-cdj-3000-djm-a9-bundle",
+      "netgear-m4250-10g2xf-poe-network-switch",
+      "pioneer-rmx1000"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "netgear-m4250-10g2xf-poe-network-switch",
+    "name": "Netgear M4250 Pro DJ Link Network Switch",
+    "collection": "dj-equipment",
+    "title": "Netgear M4250 Pro DJ Link Network Switch | SCG Backline Rentals",
+    "metaDescription": "Rent a Netgear M4250 AV network switch in Nashville for Pro DJ Link booths and production riders. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "A managed AV network switch for linking CDJ-3000s, mixers and samplers over Pro DJ Link.",
+    "body": [],
+    "features": [
+      "Links CDJ-3000s, DJM mixers, the DJS-1000 and a laptop on one network",
+      "Shares tracks, tempo and beat grids over Pro DJ Link",
+      "The AV-grade managed switch many production riders specify"
+    ],
+    "includes": [
+      "Netgear M4250-10G2XF-PoE+ switch",
+      "Power cable",
+      "Ethernet cables"
+    ],
+    "idealFor": "Multi-player booths, festival stages and production riders.",
+    "notes": [],
+    "related": [
+      "pioneer-cdj-3000-x4-djm-a9-bundle",
+      "pioneer-cdj-3000-x4-djm-v10-bundle",
+      "cdj-3000",
+      "pioneer-djs-1000"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
     "id": "evolve-50m-portable-speaker-system",
     "name": "Evolve 50M Portable Speaker System",
     "collection": "pro-audio",
@@ -544,10 +701,10 @@
   },
   {
     "id": "electro-voice-elx-200",
-    "name": "Electro-voice ELX 200-18SP Powered Sub",
+    "name": "Electro-Voice ELX 200-18SP Powered Sub",
     "collection": "pro-audio",
-    "title": "Electro-voice ELX 200-18SP Powered Sub | SCG Backline Rentals",
-    "metaDescription": "Rent the Electro-voice ELX 200-18SP Powered Sub in Nashville: an 18-inch powered subwoofer. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "title": "Electro-Voice ELX 200-18SP Powered Sub | SCG Backline Rentals",
+    "metaDescription": "Rent the Electro-Voice ELX 200-18SP Powered Sub in Nashville: an 18-inch powered subwoofer. Pickup in West Nashville or delivery across Middle Tennessee.",
     "summary": "An 18-inch powered subwoofer from Electro-Voice that adds deep, controlled low end under any pair of tops.",
     "body": [],
     "features": [
@@ -561,8 +718,9 @@
     "idealFor": "Dance floors, DJ sets and any PA that needs more bass.",
     "notes": [],
     "related": [
+      "electro-voice-elx-200-12-powered-speaker-pair",
+      "gator-frameworks-lift-assisted-speaker-poles-pair",
       "pa-speaker-stand",
-      "phoenix-pro-2-channel-wireless-mic-package",
       "xlr-cable"
     ],
     "bundle": false,
@@ -711,6 +869,125 @@
     "needsReview": false
   },
   {
+    "id": "mackie-profx12v3-mixer",
+    "name": "Mackie ProFX12v3 Mixer",
+    "collection": "pro-audio",
+    "title": "Mackie ProFX12v3 Mixer | SCG Backline Rentals",
+    "metaDescription": "Rent the Mackie ProFX12v3 in Nashville: a 12-channel mixer with effects and USB for bands and events. Pickup in West Nashville or delivery.",
+    "summary": "A 12-channel analog mixer with built-in effects and USB, for live bands, panels and small PA setups.",
+    "body": [],
+    "features": [
+      "Seven Onyx mic preamps with 48V phantom power",
+      "Built-in GigFX effects for vocals, with an FX mute",
+      "USB audio for recording the mix or playing from a laptop",
+      "A step up from the Behringer Flow 8 when you need more inputs"
+    ],
+    "includes": [
+      "Mackie ProFX12v3 mixer",
+      "Power cable"
+    ],
+    "idealFor": "Live bands, panels and conferences, church and community events, small PA rigs.",
+    "notes": [],
+    "related": [
+      "shure-sm58-microphone",
+      "electro-voice-nd76-mic",
+      "xlr-cable",
+      "jbl-eon712-12-powered-speaker"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "electro-voice-nd76-mic",
+    "name": "Electro-Voice ND76 Microphone",
+    "collection": "pro-audio",
+    "title": "Electro-Voice ND76 Microphone | SCG Backline Rentals",
+    "metaDescription": "Rent the Electro-Voice ND76 vocal mic in Nashville: a clear, feedback-resistant dynamic mic. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "A large-diaphragm dynamic vocal mic with a crisp, clear sound that cuts through a loud room.",
+    "body": [],
+    "features": [
+      "Cardioid pattern isolates the voice from stage noise",
+      "Shock-mounted capsule cuts handling noise",
+      "Humbucking coil guards against hum near speakers and racks",
+      "Dent-resistant Memraflex grille"
+    ],
+    "includes": [
+      "Electro-Voice ND76",
+      "Mic clip",
+      "XLR cable rented separately"
+    ],
+    "idealFor": "Live vocals, MCs, toasts and speeches. A good alternative to the Shure SM58.",
+    "notes": [],
+    "related": [
+      "shure-sm58-microphone",
+      "xlr-cable",
+      "mackie-profx12v3-mixer",
+      "phoenix-pro-2-channel-wireless-mic-package"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "electro-voice-elx-200-12-powered-speaker-pair",
+    "name": "Electro-Voice ELX200-12P Speaker Pair",
+    "collection": "pro-audio",
+    "title": "Electro-Voice ELX200-12P Speaker Pair | SCG Backline Rentals",
+    "metaDescription": "Rent a pair of Electro-Voice ELX200-12P 12-inch powered speakers in Nashville. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "Two Electro-Voice ELX200-12P 12-inch powered speakers: a full PA for parties and receptions.",
+    "body": [],
+    "features": [
+      "Matched pair of 12-inch powered speakers",
+      "Clear vocals and solid output for rooms up to a few hundred people",
+      "Pair with the ELX200-18SP subs for dance-floor low end"
+    ],
+    "includes": [
+      "2 x Electro-Voice ELX200-12P speakers",
+      "2 x Power cables",
+      "Stands and cables rented separately"
+    ],
+    "idealFor": "Weddings, parties, corporate events and small club rooms.",
+    "notes": [],
+    "related": [
+      "electro-voice-elx-200-18-powered-sub-speaker-pair",
+      "gator-frameworks-lift-assisted-speaker-poles-pair",
+      "pa-speaker-stand",
+      "xlr-cable"
+    ],
+    "bundle": true,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "electro-voice-elx-200-18-powered-sub-speaker-pair",
+    "name": "Electro-Voice ELX200-18SP Sub Pair",
+    "collection": "pro-audio",
+    "title": "Electro-Voice ELX200-18SP Sub Pair | SCG Backline Rentals",
+    "metaDescription": "Rent a pair of Electro-Voice ELX200-18SP 18-inch powered subwoofers in Nashville. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "Two 18-inch powered subwoofers for serious low end under any of our 12-inch tops.",
+    "body": [],
+    "features": [
+      "Matched pair of 18-inch powered subs",
+      "Top them with the ELX200-12P or EON712 on lift-assist poles"
+    ],
+    "includes": [
+      "2 x Electro-Voice ELX200-18SP subwoofers",
+      "2 x Power cables"
+    ],
+    "idealFor": "Dance floors, clubs, festivals and bass-heavy sets.",
+    "notes": [],
+    "related": [
+      "electro-voice-elx-200-12-powered-speaker-pair",
+      "gator-frameworks-lift-assisted-speaker-poles-pair",
+      "jbl-eon712-12-powered-speaker",
+      "xlr-cable"
+    ],
+    "bundle": true,
+    "draft": true,
+    "needsReview": false
+  },
+  {
     "id": "shehds-3w-ilda-laser",
     "name": "SHEHDS 3W ILDA Laser",
     "collection": "lighting-and-effects",
@@ -776,23 +1053,27 @@
   },
   {
     "id": "6-standard-dj-tabe",
-    "name": "6' Standard DJ Table",
+    "name": "8'x4' Professional DJ Table",
     "collection": "accessories",
-    "title": "6' Standard DJ Table | SCG Backline Rentals",
-    "metaDescription": "Rent the 6' Standard DJ Table in Nashville: a sturdy 6-foot folding table. Pickup in West Nashville or delivery across Middle Tennessee.",
-    "summary": "A sturdy 6-foot folding table with room for a DJ controller, a laptop, or a pair of players and a mixer.",
+    "title": "8'x4' Professional DJ Table | SCG Backline Rentals",
+    "metaDescription": "Rent an 8x4 professional DJ table in Nashville, built from stage decking: rock-solid and level like a pro stage. Pickup or delivery.",
+    "summary": "An 8-by-4-foot DJ table built from stage decking: rock-solid, level and the same platform pro stages use.",
     "body": [],
-    "features": [],
-    "includes": [
-      "1x 6-foot folding table"
+    "features": [
+      "Built from professional stage decking, so it doesn't wobble or flex",
+      "8 x 4 feet: room for four CDJs and a mixer, plus effects and a laptop",
+      "The sturdy, clean look of a festival or club booth"
     ],
-    "idealFor": "Mobile DJs, pop-up booths and events where the venue doesn't supply a table.",
+    "includes": [
+      "1 x 8'x4' stage-deck DJ table with legs"
+    ],
+    "idealFor": "Festival and club booths, four-deck setups, productions and any event that wants a pro stage look.",
     "notes": [],
     "related": [
-      "xlr-cable",
-      "1-4-trs-cable",
-      "pa-speaker-stand",
-      "jbl-eon710-pair"
+      "pioneer-cdj-3000-x4-djm-a9-bundle",
+      "pioneer-cdj-3000-x4-djm-v10-bundle",
+      "pioneer-cdj-3000-djm-a9-bundle",
+      "netgear-m4250-10g2xf-poe-network-switch"
     ],
     "bundle": false,
     "draft": true,
@@ -890,6 +1171,92 @@
       "xlr-cable",
       "pa-speaker-stand",
       "jbl-eon710-pair"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "rockville-rtbl4-60-table",
+    "name": "Rockville RTBL4 60\" DJ Table",
+    "collection": "accessories",
+    "title": "Rockville RTBL4 60\" DJ Table | SCG Backline Rentals",
+    "metaDescription": "Rent a 60-inch Rockville folding DJ table in Nashville, with carry bag. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "A 60-inch folding DJ table that sets up in minutes and packs into its own bag.",
+    "body": [],
+    "features": [
+      "Room for a controller or an all-in-one, a laptop and a drink",
+      "Folds flat and carries in its bag"
+    ],
+    "includes": [
+      "Rockville RTBL4 table",
+      "Carry bag"
+    ],
+    "idealFor": "Mobile DJs, weddings, parties and pop-up events.",
+    "notes": [],
+    "related": [
+      "prox-dj-portable-z-table-mk2",
+      "6-standard-dj-tabe",
+      "pioneer-xdj-rx3",
+      "pioneer-ddj-flx4"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "prox-dj-portable-z-table-mk2",
+    "name": "ProX Z-Table MK2 Portable DJ Stand",
+    "collection": "accessories",
+    "title": "ProX Z-Table MK2 Portable DJ Stand | SCG Backline Rentals",
+    "metaDescription": "Rent the ProX Z-Table MK2 portable DJ stand in Nashville: adjustable height, sets up in a minute. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "A portable Z-frame DJ table with adjustable height, for controllers and all-in-ones.",
+    "body": [],
+    "features": [
+      "Open Z-frame sets up in about a minute",
+      "Adjusts to standing height",
+      "Clean, modern look without a skirted table"
+    ],
+    "includes": [
+      "ProX Z-Table MK2",
+      "Carry bag"
+    ],
+    "idealFor": "Mobile DJs, weddings, brand events and any setup where looks matter.",
+    "notes": [],
+    "related": [
+      "rockville-rtbl4-60-table",
+      "liquid-stands-dj-table",
+      "pioneer-xdj-az",
+      "pioneer-ddj-flx4"
+    ],
+    "bundle": false,
+    "draft": true,
+    "needsReview": false
+  },
+  {
+    "id": "gator-frameworks-lift-assisted-speaker-poles-pair",
+    "name": "Gator Frameworks Lift-Assist Speaker Poles (Pair)",
+    "collection": "accessories",
+    "title": "Gator Frameworks Lift-Assist Speaker Poles (Pair) | SCG Backline Rentals",
+    "metaDescription": "Rent a pair of Gator lift-assist speaker poles in Nashville to raise speakers above a sub. Pickup in West Nashville or delivery across Middle Tennessee.",
+    "summary": "Two lift-assisted poles that raise speakers above a sub or a stand without the strain.",
+    "body": [],
+    "features": [
+      "Lift assist takes most of the speaker's weight while you set the height",
+      "One person can raise a 12-inch top safely",
+      "Use on top of a subwoofer or a stand"
+    ],
+    "includes": [
+      "2 lift-assist speaker poles",
+      "Carry bag"
+    ],
+    "idealFor": "Sub-and-top PA setups, weddings and parties.",
+    "notes": [],
+    "related": [
+      "electro-voice-elx-200-18-powered-sub-speaker-pair",
+      "electro-voice-elx-200",
+      "jbl-eon712-12-powered-speaker",
+      "electro-voice-elx-200-12-powered-speaker-pair"
     ],
     "bundle": false,
     "draft": true,
