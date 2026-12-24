@@ -10,5 +10,5 @@ export function productImage(id: string): ImageMetadata {
 }
 
 /** Photos shot on a background that fills the frame look better cropped than letterboxed. */
-const COVER = new Set(['pioneer-cdj-3000-djm-a9-bundle', 'cdj-3000', 'pioneer-djm-a9', 'rockville-rockhaze-700-hazer', 'pioneer-djs-1000']);
+const COVER = new Set(['rockville-rockhaze-700-hazer']);
 export const imageFit = (id: string) => (COVER.has(id) ? 'cover' : 'contain');
