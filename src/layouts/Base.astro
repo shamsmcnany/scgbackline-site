@@ -13,9 +13,11 @@ interface Props {
   ogImage?: string;
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** 'light' for the production side of the site. */
+  theme?: 'dark' | 'light';
 }
 
-const { title, description, canonical, ogImage, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, canonical, ogImage, jsonLd = [], noindex = false, theme = 'dark' } = Astro.props;
 const path = canonical ?? Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonicalUrl = new URL(path, SITE.url).href.replace(/\/$/, path === '/' ? '/' : '');
 const og = ogImage ? new URL(ogImage, SITE.url).href : new URL(logo.src, SITE.url).href;
@@ -31,7 +33,7 @@ const [gaId] = SITE.googleTagIds;
   <link rel="canonical" href={canonicalUrl} />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <meta name="theme-color" content="#0f0f11" />
+  <meta name="theme-color" content={theme === 'light' ? '#ffffff' : '#0f0f11'} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
@@ -62,11 +64,11 @@ const [gaId] = SITE.googleTagIds;
     });
   </script>
 </head>
-<body>
+<body class={theme === 'light' ? 'theme-light' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
-  <Header />
+  <Header theme={theme} />
   <main id="main"><slot /></main>
-  <Footer />
+  <Footer theme={theme} />
   <!-- Booqable: date picker, product buttons, cart and checkout -->
   <script is:inline src={SITE.booqableScript} defer></script>
 </body>

@@ -1,77 +1,113 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.png';
-import { SITE, COLLECTIONS, type CollectionId } from '../data/site';
+import logoLight from '../assets/brand/logo.png';
+import logoDark from '../assets/brand/logo-dark.png';
+import { SITE, COLLECTIONS, SHOW_EVENTS, type CollectionId } from '../data/site';
 import Search from './Search.astro';
 
+interface Props { theme?: 'dark' | 'light' }
+const { theme = 'dark' } = Astro.props;
+const logo = theme === 'light' ? logoDark : logoLight;
+
 const path = Astro.url.pathname;
+const onProduction = path.startsWith('/production');
 const links = [
   { href: '/collections/all', label: 'All gear', match: ['/collections', '/products'] },
-  { href: '/production', label: 'For Production', match: ['/production'] },
+  ...(SHOW_EVENTS ? [{ href: '/events/wedding', label: 'Shop by event', match: ['/events'] }] : []),
   { href: '/pages/about-scg-backline-rentals', label: 'About', match: ['/pages/about'] },
   { href: '/faq', label: 'FAQ', match: ['/faq'] },
-  { href: '/quote', label: 'Get a quote', match: ['/quote'] },
 ];
 const isActive = (m: string[]) => m.some((p) => path.startsWith(p));
 const gear = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as CollectionId[]).map((id) => ({ href: `/collections/${id}`, label: COLLECTIONS[id].name }));
 ---
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="tb-info">Pickup in {SITE.pickup} · Delivery and setup across {SITE.serviceArea}</span>
+    <span class="tb-right">
+      {onProduction
+        ? <a class="tb-pro" href="/">← Shop rentals</a>
+        : <a class="tb-pro" href="/production">For production teams →</a>}
+      <span class="tb-dot" aria-hidden="true">·</span>
+      <span class="tb-call">Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></span>
+    </span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="brand" aria-label="SCG Backline home">
-      <Image src={logo} alt="SCG Rentals" height={32} width={Math.round((32 * logo.width) / logo.height)} densities={[1, 2, 3]} loading="eager" />
+      <Image src={logo} alt="SCG Rentals" height={34} width={Math.round((34 * logo.width) / logo.height)} densities={[1, 2, 3]} loading="eager" />
     </a>
-    <nav aria-label="Main" class="nav">
-      {links.map((l, i) =>
-        i === 0 ? (
-          <div class="dd">
-            <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>
-              {l.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
-            </a>
-            <div class="dd-menu">
-              {gear.map((g) => <a href={g.href} aria-current={path === g.href ? 'page' : undefined}>{g.label}</a>)}
-              <a href="/collections/all" class="dd-all">All gear →</a>
-            </div>
-          </div>
-        ) : (
-          <a href={l.href} class={l.href === '/quote' ? 'nav-quote' : undefined} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
-        )
-      )}
-    </nav>
     <Search />
-    <a class="phone" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
-    <a class="btn btn-primary" href="/collections/all#dates">Check dates</a>
+    <div class="actions">
+      <a class="quote" href="/quote" aria-current={path.startsWith('/quote') ? 'page' : undefined}>Get a quote</a>
+      <div class="booqable-cart-button cart"></div>
+    </div>
   </div>
+  <nav aria-label="Main" class="wrap nav">
+    {links.map((l, i) =>
+      i === 0 ? (
+        <div class="dd">
+          <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>
+            {l.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+          </a>
+          <div class="dd-menu">
+            {gear.map((g) => <a href={g.href} aria-current={path === g.href ? 'page' : undefined}>{g.label}</a>)}
+            <a href="/collections/all" class="dd-all">All gear →</a>
+          </div>
+        </div>
+      ) : (
+        <a href={l.href} aria-current={isActive(l.match) ? 'page' : undefined}>{l.label}</a>
+      )
+    )}
+  </nav>
 </header>
 
 <style>
+  .topbar { background: #000; color: #c9c6bf; font-size: 13px; border-bottom: 1px solid #26262b; }
+  .topbar-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding-block: 8px; }
+  .tb-right { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: auto; }
+  .topbar a { color: #f3f1ec; font-weight: 600; text-decoration: none; }
+  .topbar a:hover { color: #ffffff; text-decoration: underline; }
+  .topbar .tb-pro { color: #f2b544; }
+  .topbar .tb-pro:hover { color: #ffd27a; }
+  .tb-dot { color: #5b5b57; }
+
   .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 50; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 14px; }
-  .brand img { height: 32px; width: auto; }
-  .nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex-grow: 1; font-size: 15px; font-weight: 500; }
-  .nav a { color: var(--text); text-decoration: none; padding: 10px 0; }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--accent); }
+  .bar { display: flex; align-items: center; gap: 16px 32px; padding-block: 16px 10px; }
+  .brand { flex-shrink: 0; }
+  .brand img { height: 34px; width: auto; }
+  .actions { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .quote { color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .quote:hover, .quote[aria-current='page'] { color: var(--accent-ink); }
+  .cart { min-height: 44px; display: flex; align-items: center; }
+
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 15px; font-weight: 500; }
+  .nav a { color: var(--text-2); text-decoration: none; padding: 10px 0 12px; border-bottom: 2px solid transparent; }
+  .nav a:hover { color: var(--text); }
+  .nav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
   .nav > .dd > a { display: inline-flex; align-items: center; gap: 4px; }
   .dd { position: relative; }
   .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
-  .dd-menu { position: absolute; top: 100%; left: -16px; min-width: 220px; padding: 8px; margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 60; }
-  .dd-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps hover alive across the gap */
+  .dd-menu { position: absolute; top: 100%; left: -12px; min-width: 220px; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--edge); box-shadow: 0 12px 32px rgba(0,0,0,.3); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; z-index: 60; }
   .dd:hover .dd-menu, .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: none; }
   .dd:hover .chev, .dd:focus-within .chev { transform: rotate(180deg); }
-  .dd-menu a { padding: 10px 12px; border-radius: 8px; color: var(--text); white-space: nowrap; }
-  .dd-menu a:hover, .dd-menu a:focus-visible { background: var(--bg-raised); color: var(--accent); }
-  .dd-menu .dd-all { border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; margin-top: 4px; color: var(--accent); font-weight: 600; }
+  .dd-menu a { padding: 10px 12px; border: 0; border-radius: 2px; color: var(--text); white-space: nowrap; }
+  .dd-menu a:hover, .dd-menu a:focus-visible { background: var(--bg-raised); color: var(--accent-ink); }
+  .dd-menu .dd-all { border-top: 1px solid var(--border); margin-top: 4px; color: var(--accent-ink); font-weight: 600; }
   @media (hover: none) { .dd-menu, .chev { display: none; } }
-  .phone { color: var(--text-2); text-decoration: none; font-size: 15px; }
-  .phone:hover { color: var(--text); }
+
+  @media (max-width: 899px) {
+    .bar { gap: 12px; padding-block: 12px 6px; }
+    .brand { margin-right: auto; }
+  }
   @media (max-width: 760px) {
     .site-header { position: static; }
-    .bar { column-gap: 12px; padding-bottom: 0; }
-    .nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 22px; scrollbar-width: none; border-top: 1px solid var(--line); margin-inline: -20px; padding-inline: 20px; }
+    .tb-info, .tb-dot { display: none; }
+    .tb-right { margin-left: 0; width: 100%; justify-content: space-between; }
+    .nav { flex-wrap: nowrap; overflow-x: auto; gap: 22px; scrollbar-width: none; border-top: 1px solid var(--line); }
     .nav::-webkit-scrollbar { display: none; }
-    .nav a { white-space: nowrap; padding-block: 12px; }
+    .nav a { white-space: nowrap; }
     .dd-menu, .chev { display: none; }
-    .phone { margin-left: auto; font-size: 14px; }
-    .bar .btn { padding: 10px 14px; font-size: 14px; }
   }
-  @media (max-width: 520px) { .nav-quote { display: none; } }
+  @media (max-width: 340px) { .quote { display: none; } }
 </style>

@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.png';
+import logoLight from '../assets/brand/logo.png';
+import logoDark from '../assets/brand/logo-dark.png';
+interface Props { theme?: 'dark' | 'light' }
+const logo = Astro.props.theme === 'light' ? logoDark : logoLight;
 import { SITE, COLLECTIONS, EVENTS, SHOW_EVENTS } from '../data/site';
 
 const year = new Date().getFullYear();
