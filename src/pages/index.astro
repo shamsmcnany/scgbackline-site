@@ -149,7 +149,7 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
   .hero-fig { flex: 1 1 480px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero-img { display: block; aspect-ratio: 3 / 2; border: 1px solid var(--border); }
   .hero-img :global(img) { inset: 6%; width: 88%; height: 88%; }
-  figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--text-3); }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
   figcaption a { color: var(--text); font-weight: 600; text-decoration: none; }
   figcaption a:hover { color: var(--accent); }
   .facts { border-block: 1px solid var(--line); background: var(--bg-raised); }
@@ -168,7 +168,7 @@ const CLIENTS = CLIENT_NAMES.map(([file, name]) => ({ name, img: logoFiles[`../a
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .steps li { border-top: 2px solid var(--accent); padding-top: 20px; }
   .steps h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
-  .num { font-family: var(--font-display); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .num { font-family: var(--font-mono); color: var(--accent); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
   .prod-wrap { padding-top: 40px; }
   .prod { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; padding: clamp(24px, 4vw, 36px); text-decoration: none; color: var(--text); border-color: #4a3d1c; background: #1c1a14; }
   .prod:hover { border-color: var(--accent); color: var(--text); }
