@@ -46,7 +46,7 @@ const WHO = ['Touring and performing DJs', 'Production companies', 'Wedding and 
       <p class="sign">— Shams</p>
     </div>
     <figure class="letter-photo">
-      <Image src={patio} alt="A DJ playing vinyl at a wood-panel booth on a restaurant patio, with column speakers either side" widths={[480, 720, 1000]} sizes="(max-width: 900px) 100vw, 460px" />
+      <Image src={patio} alt="A DJ playing vinyl at a wood-panel booth on a restaurant patio, with column speakers either side" widths={[480, 720, 1000]} sizes="(max-width: 900px) 100vw, 400px" />
     </figure>
   </section>
 
@@ -104,12 +104,13 @@ const WHO = ['Touring and performing DJs', 'Production companies', 'Wedding and 
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,15,17,.9) 0%, rgba(15,15,17,.55) 45%, rgba(15,15,17,.05) 100%), linear-gradient(0deg, rgba(15,15,17,.7) 0%, rgba(15,15,17,0) 45%); }
   .hero-in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding-bottom: clamp(32px, 5vw, 64px); }
 
-  .letter { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+  .letter { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; align-items: center; }
   .letter-copy { display: flex; flex-direction: column; gap: 16px; color: var(--text-2); font-size: 18px; }
   .letter-copy .h2 { color: var(--text); margin: 4px 0 6px; }
   .sign { font-family: var(--font-display); font-weight: 700; font-size: 26px; text-transform: uppercase; letter-spacing: .04em; color: var(--text); margin-top: 6px; }
   figure { margin: 0; }
-  .letter-photo { aspect-ratio: 3 / 4; border-radius: var(--edge); overflow: hidden; }
+  .letter-photo { aspect-ratio: 1 / 1; border-radius: var(--edge); overflow: hidden; }
+  .letter-photo :global(img) { object-position: 50% 62%; }
   .letter-photo :global(img), .mission-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .mission { margin-top: 80px; border-block: 1px solid var(--line); background: var(--bg-raised); }
