@@ -1,0 +1,37 @@
+---
+// Small "For production teams" chip pinned to the bottom-right corner.
+// Appears once the visitor scrolls past the top of the page; sits above Booqable's cart launcher when that is showing.
+---
+<a href="/production" class="pro-chip" data-pro-chip aria-label="For production teams">
+  <span class="dot" aria-hidden="true"></span>For production teams<span aria-hidden="true">→</span>
+</a>
+
+<script>
+  const chip = document.querySelector<HTMLElement>('[data-pro-chip]');
+  if (chip) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      chip.classList.toggle('is-on', window.scrollY > Math.min(560, window.innerHeight * 0.7));
+      // Keep clear of Booqable's floating cart launcher (bottom-right) when it is on screen.
+      const launcher = document.getElementById('booqable-launcher');
+      const r = launcher?.getBoundingClientRect();
+      const visible = r && r.height > 0 && r.bottom > window.innerHeight - 200 && r.right > window.innerWidth - 400;
+      chip.style.bottom = visible ? `${Math.round(window.innerHeight - r!.top + 12)}px` : '';
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    setInterval(update, 1500); // the cart launcher can appear without a scroll
+    update();
+  }
+</script>
+
+<style>
+  .pro-chip { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: #000; color: #f3f1ec; border: 1px solid #f2b544; border-radius: var(--edge); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, bottom .2s; }
+  .pro-chip.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .pro-chip:hover { color: #fff; background: #111; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #f2b544; }
+  @media (max-width: 640px) { .pro-chip { right: 12px; bottom: 12px; font-size: 13px; padding: 0 14px; } }
+  @media (prefers-reduced-motion: reduce) { .pro-chip { transition: none; } }
+</style>

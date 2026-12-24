@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ProChip from '../components/ProChip.astro';
 import { SITE } from '../data/site';
 import logo from '../assets/brand/logo.png';
 
@@ -69,6 +70,7 @@ const [gaId] = SITE.googleTagIds;
   <Header theme={theme} />
   <main id="main"><slot /></main>
   <Footer theme={theme} />
+  {!Astro.url.pathname.startsWith('/production') && <ProChip />}
   <!-- Booqable: date picker, product buttons, cart and checkout -->
   <script is:inline src={SITE.booqableScript} defer></script>
 </body>
