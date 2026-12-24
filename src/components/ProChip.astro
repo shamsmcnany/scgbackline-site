@@ -1,23 +1,23 @@
 ---
-// Small "For production teams" chip pinned to the bottom-right corner.
-// Appears once the visitor scrolls past the top of the page; sits above Booqable's cart launcher when that is showing.
+// Amber triangle tucked into the bottom-right corner: "→ For production teams".
+// Appears once the visitor scrolls past the top of the page; hides while Booqable's
+// floating cart summary is in the same corner.
 ---
-<a href="/production" class="pro-chip" data-pro-chip aria-label="For production teams">
-  <span class="dot" aria-hidden="true"></span>For production teams<span aria-hidden="true">→</span>
+<a href="/production" class="pro-corner" data-pro-corner aria-label="For production teams">
+  <span class="label"><span class="arrow" aria-hidden="true">→</span><br />For<br />Production<br />Teams</span>
 </a>
 
 <script>
-  const chip = document.querySelector<HTMLElement>('[data-pro-chip]');
-  if (chip) {
+  const corner = document.querySelector<HTMLElement>('[data-pro-corner]');
+  if (corner) {
     let ticking = false;
     const update = () => {
       ticking = false;
-      chip.classList.toggle('is-on', window.scrollY > Math.min(560, window.innerHeight * 0.7));
-      // Keep clear of Booqable's floating cart launcher (bottom-right) when it is on screen.
+      const scrolled = window.scrollY > Math.min(560, window.innerHeight * 0.7);
       const launcher = document.getElementById('booqable-launcher');
       const r = launcher?.getBoundingClientRect();
-      const visible = r && r.height > 0 && r.bottom > window.innerHeight - 200 && r.right > window.innerWidth - 400;
-      chip.style.bottom = visible ? `${Math.round(window.innerHeight - r!.top + 12)}px` : '';
+      const cartInCorner = !!r && r.height > 0 && r.bottom > window.innerHeight - 220 && r.right > window.innerWidth - 220;
+      corner.classList.toggle('is-on', scrolled && !cartInCorner);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', onScroll, { passive: true });
@@ -28,10 +28,23 @@
 </script>
 
 <style>
-  .pro-chip { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: #000; color: #f3f1ec; border: 1px solid #f2b544; border-radius: var(--edge); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, bottom .2s; }
-  .pro-chip.is-on { opacity: 1; transform: none; pointer-events: auto; }
-  .pro-chip:hover { color: #fff; background: #111; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #f2b544; }
-  @media (max-width: 640px) { .pro-chip { right: 12px; bottom: 12px; font-size: 13px; padding: 0 14px; } }
-  @media (prefers-reduced-motion: reduce) { .pro-chip { transition: none; } }
+  .pro-corner {
+    --size: 150px;
+    position: fixed; right: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 40;
+    width: var(--size); height: var(--size);
+    background: var(--accent); color: var(--on-accent); text-decoration: none;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    opacity: 0; transform: translate(24px, 24px); pointer-events: none;
+    transition: opacity .2s, transform .2s, background-color .15s;
+  }
+  .pro-corner.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .pro-corner:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .pro-corner:focus-visible { outline: none; background: var(--accent-hover); }
+  .label {
+    position: absolute; right: calc(var(--size) * 0.08); bottom: calc(var(--size) * 0.08);
+    text-align: right; font: 800 15px/1.02 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .arrow { display: inline-block; font: 800 1.8em/0.8 var(--font-body); }
+  @media (max-width: 640px) { .pro-corner { --size: 126px; } .label { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .pro-corner { transition: none; } }
 </style>
