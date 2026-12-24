@@ -151,7 +151,7 @@ const FAQS = [
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 56px 64px; }
   .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   .copy .h1 { font-size: clamp(38px, 5vw, 58px); }
-  .hero-photo { flex: 1 1 400px; max-width: 520px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; }
+  .hero-photo { flex: 1 1 400px; max-width: 520px; aspect-ratio: 4 / 5; border-radius: var(--edge); overflow: hidden; }
   .hero-photo :global(img), .rider-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: 14px; }
@@ -163,7 +163,7 @@ const FAQS = [
   .hcard h3 { font-size: 20px; font-weight: 600; }
   .hcard .muted { font-size: 15px; }
   .rider { display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; }
-  .rider-photo { flex: 1 1 440px; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; }
+  .rider-photo { flex: 1 1 440px; aspect-ratio: 3 / 2; border-radius: var(--edge); overflow: hidden; }
   .rider-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
   .played { font-size: 28px; font-weight: 600; color: var(--text-2); margin-bottom: 24px; }
   .logos { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -175,8 +175,9 @@ const FAQS = [
   .paper { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
   .pcard { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
   .pcard h3 { font-size: 20px; font-weight: 600; }
-  .quote-wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .quote-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
+  .quote-wrap { display: flex; flex-direction: column; gap: 32px; }
+  .quote-side { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+  .quote-wrap > :global(form) { width: 100%; }
   legend { padding: 0 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
   .small { font-size: 13px; }
   .faq-row { display: flex; flex-wrap: wrap; gap: 48px; }

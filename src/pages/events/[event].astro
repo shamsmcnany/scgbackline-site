@@ -104,14 +104,14 @@ const heroImgId = HERO[event];
 <style>
   .tabs-row { padding-top: 20px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tabs a { border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-size: 14px; padding: 9px 16px; border-radius: 999px; }
+  .tabs a { border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-size: 14px; padding: 9px 16px; border-radius: 2px; }
   .tabs a:hover { border-color: var(--accent); color: var(--accent); }
   .tabs a[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-block: 40px 64px; }
   .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
   .copy .h1 { font-size: clamp(38px, 5vw, 56px); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-img { flex: 1 1 480px; min-width: 0; aspect-ratio: 4 / 3; border-radius: 16px; }
+  .hero-img { flex: 1 1 480px; min-width: 0; aspect-ratio: 4 / 3; border-radius: var(--edge); }
   .parts-wrap { border-top: 1px solid var(--line); padding-block: 72px 24px; }
   .sub { margin: 8px 0 36px; max-width: 620px; }
   .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
@@ -122,7 +122,7 @@ const heroImgId = HERO[event];
   .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .part { min-width: 0; }
   .items li { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: 'img name' 'img btn'; column-gap: 12px; row-gap: 6px; align-items: center; border-top: 1px solid var(--border); padding-block: 14px; }
-  .thumb { grid-area: img; width: 64px; height: 64px; border-radius: 8px; }
+  .thumb { grid-area: img; width: 64px; height: 64px; border-radius: 2px; }
   .iname { grid-area: name; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
   .iname:hover { color: var(--accent); }
   .items .booqable-product-button { grid-area: btn; }

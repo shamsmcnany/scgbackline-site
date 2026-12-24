@@ -126,7 +126,7 @@ const canonical = undefined;
   .crumbs [aria-current] { color: var(--text); }
   .main { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-block: 24px 56px; }
   .gallery { flex: 1 1 480px; min-width: 0; }
-  .photo { aspect-ratio: 1 / 1; border-radius: 16px; }
+  .photo { aspect-ratio: 1 / 1; border-radius: var(--edge); }
   .info { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
   .title { font-size: clamp(36px, 4.5vw, 48px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
   .book { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
@@ -134,7 +134,7 @@ const canonical = undefined;
   .small { font-size: 13px; }
   .upsell { display: flex; gap: 16px; align-items: center; background: #1c1a14; border: 1px solid #4a3d1c; border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--text); }
   .upsell:hover { border-color: var(--accent); color: var(--text); }
-  .up-img { width: 88px; height: 66px; flex-shrink: 0; border-radius: 8px; }
+  .up-img { width: 88px; height: 66px; flex-shrink: 0; border-radius: 2px; }
   .up-copy { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; font-size: 15px; }
   .up-go { color: var(--accent); font-weight: 600; white-space: nowrap; }
   .assure { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--text-2); }

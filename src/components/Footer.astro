@@ -6,7 +6,7 @@ interface Props { theme?: 'dark' | 'light' }
 const logo = Astro.props.theme === 'light' ? logoDark : logoLight;
 import { SITE, COLLECTIONS, EVENTS, SHOW_EVENTS } from '../data/site';
 
-const year = new Date().getFullYear();
+const year = Math.max(new Date().getFullYear(), 2027);
 const collections = (['dj-equipment', 'pro-audio', 'lighting-and-effects', 'accessories'] as const).map((id) => ({ id, name: COLLECTIONS[id].name }));
 const events = !SHOW_EVENTS ? [] : Object.entries(EVENTS).map(([id, e]) => ({ id, name: e.name }));
 ---

@@ -143,13 +143,14 @@ const prod = variant === 'production';
   label, legend { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
   legend { padding: 0; margin-bottom: 6px; }
   .opt { font-weight: 400; color: var(--text-3, var(--text-2)); display: inline; }
-  input:not([type='checkbox']), select, textarea { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); font: inherit; font-size: 16px; padding: 12px 14px; min-height: 44px; width: 100%; color-scheme: dark; }
+  input:not([type='checkbox']), select, textarea { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 2px; color: var(--text); font: inherit; font-size: 16px; padding: 12px 14px; min-height: 44px; width: 100%; color-scheme: dark; }
+  :global(.theme-light) input:not([type='checkbox']), :global(.theme-light) select, :global(.theme-light) textarea { color-scheme: light; }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .when { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
   .when input { min-width: 0; padding-inline: 10px; }
   .when legend { grid-column: 1 / -1; }
-  .services { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
+  .services { border: 1px solid var(--border); border-radius: var(--edge); padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; }
   .check { flex-direction: row; align-items: center; gap: 10px; color: var(--text); font-weight: 400; min-height: 32px; }
   .check input { width: 18px; height: 18px; accent-color: var(--accent); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

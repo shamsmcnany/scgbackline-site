@@ -3,7 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import pages from '../../data/pages.json';
+import { Image } from 'astro:assets';
 import { localBusiness } from '../../lib/schema';
+import live from '../../assets/about/live-led-wall.jpg';
+import after from '../../assets/about/after-the-show.jpg';
+import patio from '../../assets/about/patio-setup.jpg';
 
 const blocks = pages.about as [string, string][];
 ---
@@ -12,15 +16,34 @@ const blocks = pages.about as [string, string][];
   description="SCG Backline is a Nashville DJ and pro audio rental company started by producer and DJ SHAMS, renting rider-approved Pioneer DJ gear, PA, lighting and effects."
   jsonLd={[localBusiness()]}
 >
-  <article class="wrap about">
+  <div class="wrap about-head">
     <p class="eyebrow">About</p>
     <h1 class="h1">About SCG Backline Rentals</h1>
+  </div>
+  <div class="wrap">
+    <div class="gallery">
+      <figure class="g-live"><Image src={live} alt="A DJ with one hand raised at a Pioneer booth in front of a glittering LED wall, the crowd's hands up in the foreground" widths={[640, 960, 1400]} sizes="(max-width: 760px) 100vw, 800px" loading="eager" /></figure>
+      <figure class="g-after"><Image src={after} alt="Three artists smiling on stage after a show, with truss, lights and the crowd behind them" widths={[640, 960, 1400]} sizes="(max-width: 760px) 100vw, 800px" /></figure>
+      <figure class="g-patio"><Image src={patio} alt="A DJ playing vinyl at a wood-panel booth on a restaurant patio, with two column speakers either side" widths={[480, 720, 1000]} sizes="(max-width: 760px) 100vw, 400px" /></figure>
+    </div>
+  </div>
+  <article class="wrap about">
     <Prose blocks={blocks} />
   </article>
   <CtaBand heading="Ready to book?" text="Check availability, request a quote, or ask about a bundle." />
 </Base>
 
 <style>
-  .about { max-width: 820px; padding-block: 48px 24px; }
-  .about .h1 { margin: 12px 0 8px; }
+  .about-head { padding-block: 48px 28px; }
+  .about-head .h1 { margin-top: 12px; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 12px; }
+  .gallery figure { margin: 0; overflow: hidden; border-radius: var(--edge); background: var(--surface); }
+  .gallery :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-live, .g-after { aspect-ratio: 3 / 2; }
+  .g-patio { grid-column: 2; grid-row: 1 / span 2; }
+  .about { max-width: 820px; padding-block: 40px 24px; margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
+  @media (max-width: 760px) {
+    .gallery { grid-template-columns: 1fr; }
+    .g-patio { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 4; }
+  }
 </style>
