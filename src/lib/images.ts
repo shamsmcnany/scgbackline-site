@@ -10,5 +10,5 @@ export function productImage(id: string): ImageMetadata {
 }
 
 /** Photos shot on a background that fills the frame look better cropped than letterboxed. */
-const COVER = new Set(['rockville-rockhaze-700-hazer']);
+const COVER = new Set<string>([]);
 export const imageFit = (id: string) => (COVER.has(id) ? 'cover' : 'contain');
