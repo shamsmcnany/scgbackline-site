@@ -1,0 +1,43 @@
+---
+// Thumbnail of the printable rate card; opens the PDF in a new tab.
+// The PDF and thumbnail come from `npm run ratecard`.
+import { Image } from 'astro:assets';
+import thumb from '../assets/rate-card-thumb.png';
+
+interface Props {
+  /** Where it sits, for Google Analytics. */
+  location: string;
+  /** 'large' shows a bigger card with a line of text; 'small' is a compact row. */
+  size?: 'large' | 'small';
+  text?: string;
+}
+const { location, size = 'small', text = 'Every daily rate on one page' } = Astro.props;
+const w = size === 'large' ? 150 : 72;
+---
+<a class:list={['rcl', size]} href="/rate-card" target="_blank" rel="noopener" data-rate-card={location}>
+  <span class="paper">
+    <Image src={thumb} alt="SCG Backline rate card" width={w} height={Math.round((w * thumb.height) / thumb.width)} densities={[1, 2]} />
+  </span>
+  <span class="words">
+    <span class="title">Rate card <span class="tag">PDF</span></span>
+    <span class="sub">{text}</span>
+    <span class="go">Open rate card →</span>
+  </span>
+</a>
+
+<style>
+  .rcl { display: inline-flex; align-items: center; gap: 16px; color: inherit; text-decoration: none; }
+  .paper { display: block; flex: none; background: #fff; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); transform: rotate(-3deg); transition: transform 0.15s ease; }
+  .paper :global(img) { display: block; height: auto; }
+  .rcl:hover .paper, .rcl:focus-visible .paper { transform: rotate(0deg) translateY(-2px); }
+  .words { display: flex; flex-direction: column; gap: 4px; }
+  .title { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; font-size: 20px; line-height: 1; display: flex; align-items: center; gap: 8px; }
+  .tag { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; padding: 2px 6px; border: 1px solid currentColor; border-radius: 2px; }
+  .sub { color: var(--text-2); font-size: 14px; }
+  .go { color: var(--accent-ink, var(--accent)); font-weight: 600; font-size: 14px; }
+  .small .title { font-size: 16px; }
+  .small .sub { font-size: 13px; }
+  .small .go { display: none; }
+  .large { gap: 22px; }
+  .large .words { max-width: 270px; }
+</style>

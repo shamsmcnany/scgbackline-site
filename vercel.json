@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/rate-card",
+      "destination": "/rate-card.pdf",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": true

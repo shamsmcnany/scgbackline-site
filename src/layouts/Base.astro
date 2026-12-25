@@ -57,6 +57,7 @@ const [gaId] = SITE.googleTagIds;
     document.addEventListener('click', (e) => {
       const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
       if (!a) return;
+      if (a.hasAttribute('data-rate-card')) { gtag('event', 'view_rate_card', { link_location: a.getAttribute('data-rate-card') }); return; }
       const href = a.getAttribute('href') || '';
       const method = href.startsWith('tel:') ? 'phone' : href.startsWith('sms:') ? 'text' : href.startsWith('mailto:') ? 'email' : '';
       if (!method) return;

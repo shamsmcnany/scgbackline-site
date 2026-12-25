@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import boothHero from '../assets/production/booth-mixer-hand.jpg';
 import boothCdj from '../assets/production/booth-cdj-stage.jpg';
+import RateCardLink from '../components/RateCardLink.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../data/site';
@@ -130,10 +131,13 @@ const FAQS = [
   </section>
 
   <section class="wrap section quote-wrap" id="quote">
+    <div class="quote-top">
     <div class="quote-side">
       <p class="eyebrow">Request a quote</p>
       <h2 class="h2">Tell us about the show</h2>
       <p class="soft">We’ll reply with a quote and confirm the rider. Prefer to talk? Call or text <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+    <RateCardLink location="/production" size="large" text="Daily rates for every booth, speaker and mic. Print it or attach it to your budget." />
     </div>
     <QuoteForm variant="production" source="/production" />
   </section>
@@ -176,7 +180,8 @@ const FAQS = [
   .pcard { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
   .pcard h3 { font-size: 20px; font-weight: 600; }
   .quote-wrap { display: flex; flex-direction: column; gap: 32px; }
-  .quote-side { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+  .quote-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; }
+  .quote-side { flex: 1 1 420px; max-width: 680px; display: flex; flex-direction: column; gap: 14px; }
   .quote-wrap > :global(form) { width: 100%; }
   legend { padding: 0 6px; font-size: 14px; color: var(--text-2); font-weight: 500; }
   .small { font-size: 13px; }

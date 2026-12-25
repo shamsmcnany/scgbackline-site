@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import RateCardLink from '../../components/RateCardLink.astro';
 import DatePicker from '../../components/DatePicker.astro';
 import { COLLECTIONS, type CollectionId } from '../../data/site';
 import { breadcrumbs } from '../../lib/schema';
@@ -28,6 +29,7 @@ const others = (Object.keys(COLLECTIONS) as (CollectionId | 'all')[]).filter((c)
       <nav aria-label="Other collections" class="chips">
         {others.map((c) => <a href={`/collections/${c}`}>{COLLECTIONS[c].name}</a>)}
       </nav>
+      <RateCardLink location={`/collections/${collection}`} text="See every rate on one page" />
     </div>
     <div class="picker"><DatePicker /></div>
   </section>
