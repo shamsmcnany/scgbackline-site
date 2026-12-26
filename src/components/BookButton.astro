@@ -1,0 +1,11 @@
+---
+// Booqable's product button, plus our day rate in place of its "from <cheapest block>" text.
+// Booqable renders and re-renders its own price, so never edit it: until dates are picked we hide it and
+// show .day-price; once they are, the script in Base.astro sets data-dated and Booqable's price shows.
+import { priceOf, money } from '../lib/prices';
+interface Props { id: string }
+const { id } = Astro.props;
+const price = await priceOf(id);
+---
+{price && <p class="day-price">{money(price.day)} <span>/ day</span></p>}
+<div class="booqable-product-button" data-id={id} data-own-price={price ? '' : undefined}></div>

@@ -1,11 +1,10 @@
 ---
-import { prices, money } from '../../lib/prices';
+import BookButton from '../../components/BookButton.astro';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE, EVENTS, SHOW_EVENTS, type EventId } from '../../data/site';
-const PRICES = await prices();
 import { productImage } from '../../lib/images';
 import { breadcrumbs, faqLd } from '../../lib/schema';
 
@@ -74,7 +73,7 @@ const heroImgId = HERO[event];
                 <li>
                   <a href={`/products/${p.id}`} class="tile thumb" tabindex="-1" aria-hidden="true"><Image src={productImage(p.id)} alt="" width={128} /></a>
                   <a href={`/products/${p.id}`} class="iname">{p.data.name}</a>
-                  <div class="booqable-product-button" data-id={p.id} data-day-price={PRICES[p.id] ? money(PRICES[p.id].day) : undefined}></div>
+                  <BookButton id={p.id} />
                 </li>
               ))}
             </ul>

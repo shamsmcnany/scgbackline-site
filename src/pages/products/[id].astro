@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import BookButton from '../../components/BookButton.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { SITE, COLLECTIONS } from '../../data/site';
 import { productImage, imageFit } from '../../lib/images';
@@ -59,7 +60,7 @@ const price = await priceOf(id);
       <div class="card book">
         <p class="label">Rental dates</p>
         <div class="booqable-datepicker"></div>
-        <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
+        <BookButton id={id} />
         {price?.blocks && (
           <p class="blocks-note">Practicing for a gig? 4 hours {money(price.day / 2)} · 8 hours {money(Math.round(price.day * BLOCK_8HR))}. <a href="/cdj-practice-rental">How practice blocks work</a></p>
         )}

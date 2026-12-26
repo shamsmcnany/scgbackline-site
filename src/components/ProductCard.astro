@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import BookButton from './BookButton.astro';
 import { productImage, imageFit } from '../lib/images';
 import { priceOf, money, BLOCK_SHARE, BLOCK_8HR } from '../lib/prices';
 
@@ -24,7 +25,7 @@ const price = await priceOf(id);
           ? <a href="/cdj-practice-rental">4-hr practice block {money(price.day * BLOCK_SHARE)}</a>
           : <>4 hr {money(price.day * BLOCK_SHARE)} · 8 hr {money(Math.round(price.day * BLOCK_8HR))}</>}</p>
       )}
-      <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
+      <BookButton id={id} />
     </div>
   </div>
 </article>

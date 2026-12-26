@@ -120,9 +120,11 @@ p { margin: 0; }
 .booqable-product-button .bq-bundle-contents { display: none !important; } /* the page lists what's included */
 .booqable-product-button .bq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .booqable-product-button .bq-price-details { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 6px; align-items: baseline; }
-.booqable-product-button .bq-duration:empty { display: none !important; }
 .booqable-product-button .bq-duration { color: var(--text-3) !important; font-size: 13px !important; }
-.booqable-product-button .bq-per-day { color: var(--text-3); font-size: 13px; }
+.booqable-product-button[data-own-price]:not([data-dated]) .bq-price-details { display: none !important; }
+.day-price { margin: 0 0 6px; color: var(--text); font-family: var(--font-mono); font-weight: 500; font-size: 18px; }
+.day-price[hidden] { display: none; }
+.day-price span { color: var(--text-3); font-family: var(--font-body); font-size: 13px; }
 .booqable-product-button .bq-price { color: var(--text) !important; font-family: var(--font-mono) !important; font-weight: 500 !important; font-size: 18px !important; }
 .booqable-product-button bq-product-availability-calendar { color: var(--text-3); font-size: 13px; }
 .booqable-product-button .bq-control { display: flex !important; gap: 8px; width: 100%; align-items: stretch; }
