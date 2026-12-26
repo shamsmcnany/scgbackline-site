@@ -18,6 +18,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SHOP = 'https://shams-creative-group.booqableshop.com/api/3';
 const W = 1080, H = 1398; // US Letter proportions
+const BLOCK_SHARE = 0.5;
 
 // Sections, in order. span = columns out of 8. Products use their Booqable slug.
 const ROWS = [
@@ -58,7 +59,15 @@ async function prices() {
   for (const kind of ['product_groups', 'bundles']) {
     const res = await fetch(`${SHOP}/${kind}?page%5Bsize%5D=200`);
     if (!res.ok) throw new Error(`${kind}: HTTP ${res.status}`);
-    for (const d of (await res.json()).data) out[d.attributes.slug] = d.attributes.price_each_in_cents;
+    for (const d of (await res.json()).data) {
+      const a = d.attributes;
+      // Products on the "Rehearsal blocks" template report their cheapest tier (4 hours = 50% of the
+      // day rate), so double it to print the day rate. Bundles built from them do the same.
+      // Keep BLOCK_SHARE in step with that template's 4-hour multiplier.
+      // Bundles report no price_type; the Pioneer booth bundles are made only of block-priced gear.
+      const blocks = a.price_type === 'structure' || (kind === 'bundles' && a.slug.startsWith('pioneer-'));
+      out[a.slug] = blocks ? Math.round(a.price_each_in_cents / BLOCK_SHARE) : a.price_each_in_cents;
+    }
   }
   return out;
 }
