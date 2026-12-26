@@ -6,6 +6,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { SITE, COLLECTIONS } from '../../data/site';
 import { productImage, imageFit } from '../../lib/images';
 import { productLd, breadcrumbs, brandOf } from '../../lib/schema';
+import { priceOf, money, BLOCK_8HR } from '../../lib/prices';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -21,6 +22,7 @@ const bundleUpsell = ['cdj-3000', 'pioneer-djm-a9'].includes(id) ? await getEntr
 const description = data.summary || `${data.name}, available to rent from SCG Backline in Nashville.`;
 // Two old URLs sell the same JBL EON712; point search engines at the main one.
 const canonical = undefined;
+const price = await priceOf(id);
 ---
 <Base
   title={data.title}
@@ -57,7 +59,10 @@ const canonical = undefined;
       <div class="card book">
         <p class="label">Rental dates</p>
         <div class="booqable-datepicker"></div>
-        <div class="booqable-product-button" data-id={id}></div>
+        <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
+        {price?.blocks && (
+          <p class="blocks-note">Rehearsing? Same-day blocks: 4 hours {money(price.day / 2)} · 8 hours {money(Math.round(price.day * BLOCK_8HR))}. Pick up and return between 9 AM and 6 PM.</p>
+        )}
         <a class="quote-link" href={`/quote?gear=${encodeURIComponent(data.name)}`}>Need delivery, setup or a bigger package? Request a quote →</a>
         <p class="muted small">Prices and availability update for your dates. A refundable deposit is taken at checkout. Daily, weekend and weekly rates available.</p>
       </div>
@@ -119,6 +124,7 @@ const canonical = undefined;
 </Base>
 
 <style>
+  .blocks-note { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
   .quote-link { font-size: 14px; font-weight: 500; }
   .crumbs { padding-top: 24px; font-size: 14px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 10px; }
   .crumbs a { color: var(--text-3); text-decoration: none; }

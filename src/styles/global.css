@@ -121,6 +121,7 @@ p { margin: 0; }
 .booqable-product-button .bq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .booqable-product-button .bq-price-details { display: flex; gap: 6px; align-items: baseline; }
 .booqable-product-button .bq-duration { color: var(--text-3) !important; font-size: 13px !important; }
+.booqable-product-button .bq-per-day { color: var(--text-3); font-size: 13px; }
 .booqable-product-button .bq-price { color: var(--text) !important; font-family: var(--font-mono) !important; font-weight: 500 !important; font-size: 18px !important; }
 .booqable-product-button bq-product-availability-calendar { color: var(--text-3); font-size: 13px; }
 .booqable-product-button .bq-control { display: flex !important; gap: 8px; width: 100%; align-items: stretch; }

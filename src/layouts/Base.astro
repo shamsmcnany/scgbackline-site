@@ -74,6 +74,38 @@ const [gaId] = SITE.googleTagIds;
   {!Astro.url.pathname.startsWith('/production') && <ProChip />}
   <!-- Booqable: date picker, product buttons, cart and checkout -->
   <script is:inline src={SITE.booqableScript} defer></script>
+    <script is:inline>
+      // Lead with the day rate: until dates are picked, Booqable's buttons say "from" + the cheapest
+      // tier (the 4-hour rehearsal block). Swap that for the day rate the page was built with.
+      (function () {
+        function fix(root) {
+          root.querySelectorAll('.booqable-product-button[data-day-price]').forEach(function (btn) {
+            var dur = btn.querySelector('.bq-duration');
+            var price = btn.querySelector('.bq-price');
+            if (!dur || !price) return;
+            var d = dur.textContent.trim().toLowerCase();
+            if (d === 'from') {
+              dur.textContent = '';
+              price.textContent = btn.getAttribute('data-day-price');
+              price.setAttribute('data-day', '1');
+              if (!btn.querySelector('.bq-per-day')) {
+                var per = document.createElement('span');
+                per.className = 'bq-per-day';
+                per.textContent = '/ day';
+                price.after(per);
+              }
+            } else if (d !== '') {
+              // Dates picked: Booqable now shows the real price for that period.
+              price.removeAttribute('data-day');
+              var p = btn.querySelector('.bq-per-day');
+              if (p) p.remove();
+            }
+          });
+        }
+        new MutationObserver(function () { fix(document); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+        document.addEventListener('DOMContentLoaded', function () { fix(document); });
+      })();
+    </script>
 </body>
 </html>
 

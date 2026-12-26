@@ -2,11 +2,13 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { productImage, imageFit } from '../lib/images';
+import { priceOf, money } from '../lib/prices';
 
 interface Props { product: CollectionEntry<'products'>; showLine?: boolean }
 const { product, showLine = true } = Astro.props;
 const { id, data } = product;
 const line = data.summary.split(/(?<=[.!?])\s/)[0];
+const price = await priceOf(id);
 ---
 <article class="card pcard">
   <a href={`/products/${id}`} class="tile pimg" tabindex="-1" aria-hidden="true">
@@ -17,7 +19,8 @@ const line = data.summary.split(/(?<=[.!?])\s/)[0];
     <h3><a href={`/products/${id}`}>{data.name}</a></h3>
     {showLine && line && <p class="muted pline">{line}</p>}
     <div class="pfoot">
-      <div class="booqable-product-button" data-id={id}></div>
+      {price?.blocks && <p class="blocks">Rehearsal blocks from {money(price.day / 2)}</p>}
+      <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
     </div>
   </div>
 </article>
@@ -33,4 +36,5 @@ const line = data.summary.split(/(?<=[.!?])\s/)[0];
   h3 a:hover { color: var(--accent); }
   .pline { font-size: 14px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .pfoot { margin-top: 12px; }
+  .blocks { margin: 0 0 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text-2); text-transform: uppercase; }
 </style>
