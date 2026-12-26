@@ -61,7 +61,7 @@ const price = await priceOf(id);
         <div class="booqable-datepicker"></div>
         <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
         {price?.blocks && (
-          <p class="blocks-note">Rehearsing? Same-day blocks: 4 hours {money(price.day / 2)} · 8 hours {money(Math.round(price.day * BLOCK_8HR))}. Pick up and return between 9 AM and 6 PM.</p>
+          <p class="blocks-note">Practicing for a gig? 4 hours {money(price.day / 2)} · 8 hours {money(Math.round(price.day * BLOCK_8HR))}. <a href="/cdj-practice-rental">How practice blocks work</a></p>
         )}
         <a class="quote-link" href={`/quote?gear=${encodeURIComponent(data.name)}`}>Need delivery, setup or a bigger package? Request a quote →</a>
         <p class="muted small">Prices and availability update for your dates. A refundable deposit is taken at checkout. Daily, weekend and weekly rates available.</p>

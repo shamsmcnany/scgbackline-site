@@ -1,12 +1,12 @@
 ---
-interface Props { items: { q: string; a: string }[]; openFirst?: boolean; anchors?: boolean }
+interface Props { items: { q: string; a: string; link?: { href: string; text: string } }[]; openFirst?: boolean; anchors?: boolean }
 const { items, openFirst = true, anchors = false } = Astro.props;
 ---
 <div class="faq">
   {items.map((f, i) => (
     <details open={openFirst && i === 0} id={anchors ? `faq-${i + 1}` : undefined}>
       <summary>{f.q}</summary>
-      <p>{f.a}</p>
+      <p>{f.a}{f.link && <>{' '}<a href={f.link.href}>{f.link.text}</a></>}</p>
     </details>
   ))}
 </div>

@@ -9,6 +9,21 @@
       "permanent": false
     },
     {
+      "source": "/practice",
+      "destination": "/cdj-practice-rental",
+      "permanent": true
+    },
+    {
+      "source": "/rehearsal",
+      "destination": "/cdj-practice-rental",
+      "permanent": true
+    },
+    {
+      "source": "/rehearsals",
+      "destination": "/cdj-practice-rental",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": true

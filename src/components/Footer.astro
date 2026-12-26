@@ -21,6 +21,7 @@ const events = !SHOW_EVENTS ? [] : Object.entries(EVENTS).map(([id, e]) => ({ id
         <p class="label">Gear</p>
         {collections.map((c) => <a href={`/collections/${c.id}`}>{c.name}</a>)}
         <a href="/collections/all">All products</a>
+        <a href="/cdj-practice-rental">CDJ practice rental</a>
         <a href="/rate-card" target="_blank" rel="noopener" data-rate-card="footer">Rate card (PDF)</a>
       </div>
       <div>

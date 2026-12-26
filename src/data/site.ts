@@ -148,13 +148,15 @@ export const EVENTS: Record<EventId, EventPage> = {
   },
 };
 
-export const FAQ: { q: string; a: string }[] = [
+export const FAQ: { q: string; a: string; link?: { href: string; text: string } }[] = [
   { q: 'What equipment do you offer for rent?', a: 'We specialize in professional DJ and live production gear, including Pioneer CDJ-3000s, DJM-A9 mixers, SHEHDS 3W RGB lasers and Rockville ROCKHAZE 700 hazers. Bundle packages and add-ons are also available for full event setups.' },
   { q: 'Where are you located?', a: 'We’re based in Nashville, Tennessee, and serve the greater Middle Tennessee area. Pickup and drop-off are arranged in West Nashville, but delivery or on-site setup is available for an additional fee.' },
   { q: 'Do you offer delivery or setup?', a: 'Yes. Delivery, setup and teardown can be arranged on request for an additional charge depending on distance and setup complexity. For most rentals, clients choose pickup and self-setup to save on costs.' },
   { q: 'Do you require a security deposit?', a: 'Yes. A refundable security deposit is required for all rentals to cover potential damage or loss. The amount depends on the equipment rented and is returned once the gear is inspected after return.' },
   { q: 'What do I need to rent equipment?', a: 'You’ll need a valid photo ID, a signed rental agreement, and a credit or debit card for payment and the security deposit. Some orders may require proof of insurance or a business affiliation for high-value items or long-term rentals.' },
-  { q: 'How long is a rental period?', a: 'We offer daily, weekend and weekly rental rates. Extended rental terms or multi-event agreements are available on request. Just reach out for a custom quote.' },
+  { q: 'How long is a rental period?', a: 'Rentals are priced by the day, with weekend and weekly rates available. Pioneer DJ gear can also be booked in 4- and 8-hour practice blocks. Extended rental terms or multi-event agreements are available on request. Just reach out for a custom quote.' },
+  { q: 'What time can I pick up and return?', a: 'Pickups and returns are between 9 AM and 6 PM, every day. You can keep the gear overnight; only the handoffs need to fall in that window.' },
+  { q: 'Can I rent CDJs for a few hours to practice?', a: 'Yes. CDJ-3000s, DJM mixers, XDJ all-in-ones and our two- and four-deck booths can be booked in same-day blocks: 4 hours at half the day rate, or 8 hours at 70% of it. Blocks are pickup only. Evening events are charged the day rate.', link: { href: '/cdj-practice-rental', text: 'See practice block rates' } },
   { q: 'What if I damage or lose the equipment?', a: 'You’re responsible for the gear during the rental period. If equipment is damaged, lost or stolen, repair or replacement costs will be deducted from your deposit or billed to you directly. We recommend carrying event or equipment insurance when possible.' },
   { q: 'Do you provide cables and accessories?', a: 'Yes. All rentals come with power cables, Ethernet (Pro DJ Link) cables and audio cables (RCA or XLR as requested). Additional adapters, flight cases or stands can also be provided on request.' },
   { q: 'Can I rent just one piece (e.g., a mixer or player)?', a: 'Absolutely. Each item is available individually, or you can bundle for a discounted rate. Our Pro DJ Bundle includes two CDJ-3000s and one DJM-A9, the exact setup used on top artist riders worldwide.' },

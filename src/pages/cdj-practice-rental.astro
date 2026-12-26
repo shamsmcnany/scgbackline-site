@@ -1,0 +1,151 @@
+---
+// Practice blocks: 4- and 8-hour rentals of Pioneer DJ gear.
+// Keywords this page is written for: "practice on cdjs (near me / nashville)", "cdj rental nashville",
+// "rent cdjs for a few hours", "dj practice space nashville" (answered honestly: no room, you take the gear).
+// Day rentals stay the main offer, so the home and collection pages own "dj equipment rental nashville".
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import DatePicker from '../components/DatePicker.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+import { faqLd, breadcrumbs } from '../lib/schema';
+import { prices, money, BLOCK_SHARE, BLOCK_8HR } from '../lib/prices';
+import hero from '../assets/production/booth-cdj-stage.jpg';
+
+const PATH = '/cdj-practice-rental';
+const P = await prices();
+
+const GEAR: [string, string][] = [
+  ['pioneer-cdj-3000-djm-a9-bundle', '2× CDJ-3000 + DJM-A9 (full club booth)'],
+  ['pioneer-cdj-3000-djm-v10-bundle', '2× CDJ-3000 + DJM-V10'],
+  ['cdj-3000', 'CDJ-3000 (each)'],
+  ['pioneer-djm-a9', 'DJM-A9 mixer'],
+  ['pioneer-xdj-az', 'XDJ-AZ all-in-one'],
+  ['pioneer-xdj-rx3', 'XDJ-RX3 all-in-one'],
+  ['pioneer-plx1000', 'PLX-1000 turntable'],
+];
+const rows = GEAR.flatMap(([id, name]) => {
+  const p = P[id];
+  return p?.blocks ? [{ id, name, four: money(Math.round(p.day * BLOCK_SHARE)), eight: money(Math.round(p.day * BLOCK_8HR)), day: money(p.day) }] : [];
+});
+const cards = (await Promise.all(
+  ['pioneer-cdj-3000-djm-a9-bundle', 'cdj-3000', 'pioneer-djm-a9', 'pioneer-xdj-az', 'pioneer-xdj-rx3', 'm-audio-bx8', 'pioneer-plx1000', 'pioneer-cdj-3000-djm-v10-bundle'].map((id) => getEntry('products', id)),
+)).filter((p) => p !== undefined);
+const monitors = P['m-audio-bx8'];
+const booth = P['pioneer-cdj-3000-djm-a9-bundle'];
+const boothPrice = booth ? ` The two-deck CDJ-3000 and DJM-A9 booth is ${money(Math.round(booth.day * BLOCK_SHARE))} for 4 hours.` : '';
+
+const faqs = [
+  { q: 'Where can I practice on CDJs in Nashville?', a: `Rent the decks for a few hours and set up wherever you have space: at home, in a studio or in your rehearsal room.${boothPrice} Pickup is in ${SITE.pickup}.` },
+  { q: 'Do you have a DJ practice room?', a: 'Not at the moment. You pick the gear up and practice in your own space, on your own time.' },
+  { q: 'Can I use a practice block for a party or an evening gig?', a: 'Events are day rentals. Returns close at 6 PM, so gear used in the evening comes back the next day and is charged the day rate.' },
+  { q: 'What if I need the gear longer than I booked?', a: `Call or text ${SITE.phone} before your block ends. If the gear is free we can extend it, and you pay the rate for the longer time.` },
+  { q: 'What do I need to bring to pickup?', a: 'A valid photo ID, a signed rental agreement, and a credit or debit card for payment and the refundable security deposit.' },
+  { q: 'Do I need a laptop to practice on CDJ-3000s?', a: 'No. CDJ-3000s play from a USB drive. Export your playlists from rekordbox before you pick up so you spend the block mixing, not preparing tracks.' },
+  { q: 'Do the decks come with speakers?', a: `Speakers are rented separately. A pair of M-Audio BX8 monitors${monitors ? ` is ${money(monitors.day)} a day and` : ''} suits a bedroom or studio, or you can plug the mixer into speakers you already have.` },
+];
+---
+<Base
+  title="Practice on CDJs in Nashville | 4 & 8 Hour CDJ-3000 Rental"
+  description="Rent CDJ-3000s, a DJM-A9 or an XDJ-AZ for 4 or 8 hours and practice on club gear before your gig. Pickup in West Nashville, 9 AM to 6 PM every day."
+  jsonLd={[breadcrumbs([{ name: 'DJ Equipment', path: '/collections/dj-equipment' }, { name: 'CDJ practice rental', path: PATH }]), faqLd(faqs)]}
+>
+  <section class="hero">
+    <Image src={hero} alt="Hands on a Pioneer DJ mixer and CDJ in a dark club booth" widths={[800, 1400, 2000, 2576]} sizes="100vw" loading="eager" fetchpriority="high" class="bg" />
+    <div class="wrap inner">
+      <p class="eyebrow">CDJ practice rental</p>
+      <h1 class="h1">Practice on CDJs in Nashville</h1>
+      <p class="lead">Got a club date and only a controller at home? Rent the same CDJ-3000s and DJM-A9 you'll find in the booth for 4 or 8 hours, and walk in already knowing the setup.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#book">Book a block</a>
+        <a class="btn btn-ghost" href={`sms:${SITE.phoneHref}`}>Text {SITE.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section rates">
+    <div class="copy">
+      <h2 class="h2">Practice block rates</h2>
+      <p class="soft">Four hours is half the day rate. Eight hours is 70% of it. Anything longer is a normal day rental.</p>
+      <p class="soft">Pick up and return between 9 AM and 6 PM, any day of the week. Blocks are pickup only, in {SITE.pickup}.</p>
+      <p class="soft">Power, RCA and Pro DJ Link cables are included.</p>
+    </div>
+    <div class="tablewrap">
+      {rows.length > 0 ? (
+        <table>
+          <thead><tr><th scope="col">Gear</th><th scope="col">4 hours</th><th scope="col">8 hours</th><th scope="col">Day</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row"><a href={`/products/${r.id}`}>{r.name}</a></th><td class="four">{r.four}</td><td>{r.eight}</td><td>{r.day}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p class="soft">Pick a time below to see block prices for each item.</p>}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2">How it works</h2>
+    <ol class="steps">
+      <li><h3>Pick a time</h3><p>Choose one date, then a pickup and return time up to 8 hours apart. The block price shows on every item.</p></li>
+      <li><h3>Prep a USB</h3><p>Export your playlists from rekordbox and bring your own headphones. CDJ-3000s and the XDJ all-in-ones play without a laptop.</p></li>
+      <li><h3>Collect and practice</h3><p>Bring photo ID and your card to {SITE.pickup}. Set up in your own space, then bring it all back by the time you booked.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="book">
+    <div class="bookhead">
+      <div class="copy"><h2 class="h2">Book a practice block</h2><p class="soft">For a block, choose the same day for pickup and return. Prices update once you set the times.</p></div>
+      <div class="picker"><DatePicker note="Pickups and returns: 9 AM to 6 PM, every day." /></div>
+    </div>
+    <div class="grid-cards">{cards.map((p) => <ProductCard product={p} practiceLink={false} />)}</div>
+  </section>
+
+  <section class="wrap section faqs">
+    <div class="copy"><h2 class="h2">Practice rental questions</h2><p class="soft">Deposits, damage and cancellations are covered in the <a href="/faq">rental FAQ</a>.</p></div>
+    <div class="main"><Faq items={faqs} /></div>
+  </section>
+
+  <CtaBand heading="Playing the gig too?" text="Rent the full booth for the night and we can deliver it and set it up." />
+</Base>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,10,12,.92) 0%, rgba(10,10,12,.72) 48%, rgba(10,10,12,.2) 100%); }
+  .inner { padding-block: clamp(72px, 11vw, 136px); display: flex; flex-direction: column; gap: 18px; }
+  .inner .h1, .inner .lead { max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .rates { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
+  .rates .copy, .faqs .copy { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; }
+  .tablewrap { flex: 2 1 520px; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); text-align: right; padding: 0 0 12px 12px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+  thead th:first-child { text-align: left; padding-left: 0; }
+  tbody th { text-align: left; font-weight: 600; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  tbody th a { color: var(--text); text-decoration: none; }
+  tbody th a:hover { color: var(--accent); }
+  td { text-align: right; font-family: var(--font-mono); padding: 14px 0 14px 12px; border-bottom: 1px solid var(--border); color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.four { color: var(--accent); font-weight: 600; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 16px; }
+  .steps li::before { content: counter(s); font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .steps h3 { font-size: 19px; margin: 6px 0; }
+  .steps p { color: var(--text-2); }
+  .bookhead { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+  .bookhead .copy { flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
+  .picker { flex: 1 1 320px; max-width: 440px; min-width: 0; }
+  .faqs { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
+  .main { flex: 2 1 520px; min-width: 0; }
+  #book { scroll-margin-top: 90px; }
+  @media (max-width: 760px) { .hero::after { background: rgba(10,10,12,.78); } }
+  @media (max-width: 560px) {
+    tbody th { font-size: 14px; line-height: 1.3; }
+    td { font-size: 13px; padding-left: 8px; }
+    thead th { font-size: 10px; letter-spacing: 0.04em; padding-left: 8px; }
+    .picker { max-width: none; }
+  }
+</style>

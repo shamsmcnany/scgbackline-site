@@ -40,6 +40,11 @@ export const GET: APIRoute = async () => {
     });
   }
 
+  items.push({
+    t: 'c', id: 'cdj-practice-rental', name: 'CDJ practice rental', url: '/cdj-practice-rental', sub: '4 and 8 hour blocks',
+    kw: 'practice practise rehearsal rehearse hourly hours half day block studio room learn cdj cdjs', body: '',
+  });
+
   FAQ.forEach((f, i) => {
     items.push({ t: 'f', id: `faq-${i + 1}`, name: f.q, url: `/faq#faq-${i + 1}`, sub: f.a, kw: '', body: f.a });
   });

@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { productImage, imageFit } from '../lib/images';
-import { priceOf, money } from '../lib/prices';
+import { priceOf, money, BLOCK_SHARE, BLOCK_8HR } from '../lib/prices';
 
-interface Props { product: CollectionEntry<'products'>; showLine?: boolean }
-const { product, showLine = true } = Astro.props;
+interface Props { product: CollectionEntry<'products'>; showLine?: boolean; practiceLink?: boolean }
+const { product, showLine = true, practiceLink = true } = Astro.props;
 const { id, data } = product;
 const line = data.summary.split(/(?<=[.!?])\s/)[0];
 const price = await priceOf(id);
@@ -19,7 +19,11 @@ const price = await priceOf(id);
     <h3><a href={`/products/${id}`}>{data.name}</a></h3>
     {showLine && line && <p class="muted pline">{line}</p>}
     <div class="pfoot">
-      {price?.blocks && <p class="blocks">Rehearsal blocks from {money(price.day / 2)}</p>}
+      {price?.blocks && (
+        <p class="blocks">{practiceLink
+          ? <a href="/cdj-practice-rental">4-hr practice block {money(price.day * BLOCK_SHARE)}</a>
+          : <>4 hr {money(price.day * BLOCK_SHARE)} · 8 hr {money(Math.round(price.day * BLOCK_8HR))}</>}</p>
+      )}
       <div class="booqable-product-button" data-id={id} data-day-price={price ? money(price.day) : undefined}></div>
     </div>
   </div>
@@ -37,4 +41,6 @@ const price = await priceOf(id);
   .pline { font-size: 14px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .pfoot { margin-top: 12px; }
   .blocks { margin: 0 0 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text-2); text-transform: uppercase; }
+  .blocks a { color: inherit; text-underline-offset: 3px; }
+  .blocks a:hover { color: var(--accent); }
 </style>

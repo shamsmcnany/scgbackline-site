@@ -51,7 +51,7 @@ const ROWS = [
     ['liquid-stands-dj-table', 'Liquid Stands DJ Table'], ['gator-frameworks-lift-assisted-speaker-poles-pair', 'Gator Speaker Poles (Pair)'], ['pa-speaker-stand', 'Tripod Speaker Stand'],
   ]], ['GOOD_TO_KNOW', 2]],
 ];
-const SERVICES = [['Delivery & setup', 'Quoted by distance'], ['On-site DJ tech', 'Quoted per show'], ['Weekend & weekly', 'Discounted rates']];
+const SERVICES = [['Delivery & setup', 'Quoted by distance'], ['On-site DJ tech', 'Quoted per show'], ['Weekend & weekly', 'Discounted rates'], ['Practice blocks (Pioneer)', '4 hr 50% · 8 hr 70%']];
 const GOOD_TO_KNOW = ['Cables, power &amp; Pro DJ Link included', 'Refundable deposit at checkout', 'Photo ID &amp; rental agreement', 'Free cancellation 48 hrs out'];
 
 async function prices() {
