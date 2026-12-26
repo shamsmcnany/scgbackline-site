@@ -25,14 +25,13 @@ const GEAR: [string, string][] = [
   ['pioneer-djm-a9', 'DJM-A9 mixer'],
   ['pioneer-xdj-az', 'XDJ-AZ all-in-one'],
   ['pioneer-xdj-rx3', 'XDJ-RX3 all-in-one'],
-  ['pioneer-plx1000', 'PLX-1000 turntable'],
 ];
 const rows = GEAR.flatMap(([id, name]) => {
   const p = P[id];
   return p?.blocks ? [{ id, name, four: money(Math.round(p.day * BLOCK_SHARE)), eight: money(Math.round(p.day * BLOCK_8HR)), day: money(p.day) }] : [];
 });
 const cards = (await Promise.all(
-  ['pioneer-cdj-3000-djm-a9-bundle', 'cdj-3000', 'pioneer-djm-a9', 'pioneer-xdj-az', 'pioneer-xdj-rx3', 'm-audio-bx8', 'pioneer-plx1000', 'pioneer-cdj-3000-djm-v10-bundle'].map((id) => getEntry('products', id)),
+  ['pioneer-cdj-3000-djm-a9-bundle', 'cdj-3000', 'pioneer-djm-a9', 'pioneer-xdj-az', 'pioneer-xdj-rx3', 'm-audio-bx8', 'pioneer-djm-v10-mixer', 'pioneer-cdj-3000-djm-v10-bundle'].map((id) => getEntry('products', id)),
 )).filter((p) => p !== undefined);
 const monitors = P['m-audio-bx8'];
 const booth = P['pioneer-cdj-3000-djm-a9-bundle'];
